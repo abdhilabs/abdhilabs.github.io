@@ -52,7 +52,7 @@ Errors are `{ "v": 1, "error": "<code>", "message": "..." }`:
 | 429 | `rate_limited` | per-IP limit; see `Retry-After` | fallback, skip Worker for 60 s |
 | 502 | `bad_model_output` | model answer failed JSON/schema checks | fallback |
 | 503 | `model_unavailable` / `turnstile_unavailable` / `misconfigured` | Workers AI error or daily free allocation used up / Siteverify down / secrets missing | fallback |
-| 504 | `model_timeout` | model took > 5 s | fallback |
+| 504 | `model_timeout` | model took > 9 s | fallback |
 
 The dictionary fallback (dictionaryapi.dev + MyMemory + Google Translate link) runs in the
 browser, not here, because MyMemory's free quota is per caller IP.
@@ -61,7 +61,7 @@ browser, not here, because MyMemory's free quota is per caller IP.
 
 Origin check → method/content-type/size → input validation → session or Turnstile
 (Siteverify, rate-limited per IP) → Cache API lookup → per-IP rate limit (cache misses
-only) → Workers AI (5 s timeout, no retry) → schema validation → cache (30 days) → JSON.
+only) → Workers AI (9 s timeout, no retry) → schema validation → cache (30 days) → JSON.
 
 Cache key: `define:v1:<model>:<lowercased word>:<sha256(lowercased sentence)[0..32]>`.
 The Cache API only works when the Worker runs on a custom domain or zone route
