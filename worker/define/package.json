@@ -1,0 +1,19 @@
+{
+  "name": "abdhilabs-define-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker for tap-to-define on abdhilabs.com articles",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "wrangler dev --env dev",
+    "golden": "node scripts/golden.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.0",
+    "wrangler": "^4.36.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

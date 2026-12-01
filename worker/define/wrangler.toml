@@ -1,0 +1,87 @@
+# abdhilabs-define: tap-to-define Worker.
+# No account_id on purpose: Wrangler reads it from `wrangler login` or the
+# CLOUDFLARE_ACCOUNT_ID variable in the deployer's own shell. No secrets here.
+#
+# Secrets (set once with `npx wrangler secret put <NAME> --env=""`, never committed):
+#   TURNSTILE_SECRET  secret key of the Turnstile widget
+#   SESSION_SECRET    random string, HMAC key for short-lived session tokens
+
+name = "abdhilabs-define"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Routing lives here only; the code is route-agnostic (paths come from DEFINE_PATHS).
+# Same-origin path route on the abdhilabs.com zone. The site Worker owns
+# abdhilabs.com/*; this more specific pattern wins for /api/define, so the popup
+# calls fetch('/api/define') with no CORS. The route also works in front of any
+# other origin for the hostname, so it does not depend on the site migration.
+# The trailing * lets requests with a query string match too (route patterns
+# match the full URL); the code still only answers paths in DEFINE_PATHS.
+routes = [{ pattern = "abdhilabs.com/api/define*", zone_name = "abdhilabs.com" }]
+
+[ai]
+binding = "AI"
+
+[vars]
+MODEL = "@cf/google/gemma-4-26b-a4b-it"
+ENVIRONMENT = "production"
+# www redirects to the apex (zone Redirect Rule), so only the apex calls this.
+ALLOWED_ORIGINS = "https://abdhilabs.com"
+ALLOW_SAME_ORIGIN = "true"
+DEFINE_PATHS = "/api/define"
+AI_TIMEOUT_MS = "5000"
+TURNSTILE_ACTION = "define"
+SESSION_TTL_SECONDS = "1800"
+
+# Per-IP limits. Counts are per Cloudflare location and approximate.
+[[ratelimits]]
+name = "RL_BURST"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 10
+
+[[ratelimits]]
+name = "RL_MINUTE"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Local development only: `npx wrangler dev --env dev`.
+# Adds http://localhost:3000 and http://127.0.0.1:3000 to the allowed origins and
+# skips the Turnstile hostname/action checks so Cloudflare's public test keys work
+# (put them in .dev.vars, see .dev.vars.example). Workers AI still runs on the
+# logged-in Cloudflare account. Do not deploy this environment.
+[env.dev]
+workers_dev = false
+routes = []
+
+[env.dev.ai]
+binding = "AI"
+
+[env.dev.vars]
+MODEL = "@cf/google/gemma-4-26b-a4b-it"
+ENVIRONMENT = "dev"
+ALLOWED_ORIGINS = "https://abdhilabs.com"
+ALLOW_SAME_ORIGIN = "true"
+DEFINE_PATHS = "/define,/api/define"
+AI_TIMEOUT_MS = "5000"
+TURNSTILE_ACTION = "define"
+SESSION_TTL_SECONDS = "1800"
+TURNSTILE_MODE = "on"
+
+[[env.dev.ratelimits]]
+name = "RL_BURST"
+namespace_id = "1001"
+  [env.dev.ratelimits.simple]
+  limit = 10
+  period = 10
+
+[[env.dev.ratelimits]]
+name = "RL_MINUTE"
+namespace_id = "1002"
+  [env.dev.ratelimits.simple]
+  limit = 30
+  period = 60
