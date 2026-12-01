@@ -8,6 +8,7 @@ import useBlogPosts from '../../hooks/useBlogPosts';
 import { cn } from '../../lib/utils';
 import { formatDate } from '../../utils/blogUtils';
 import AgentAttribution from './AgentAttribution';
+import DefinableArticle from '../define/DefinableArticle';
 import AGENT_SECTION from '../../data/agentSection.json';
 
 const SITE_BASE = 'https://abdhilabs.com';
@@ -118,11 +119,12 @@ const PostView = ({ post, config }) => {
         {config.backLabel}
       </button>
 
+      <DefinableArticle key={post.slug}>
       <header className="mb-8">
         <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4">
           {post.title}
         </h1>
-        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-500">
+        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-500" data-define-ignore="">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span className="flex items-center gap-1">
             <Clock className="w-4 h-4" />
@@ -150,6 +152,7 @@ const PostView = ({ post, config }) => {
           {post.content}
         </ReactMarkdown>
       </div>
+      </DefinableArticle>
     </article>
     </>
   );
