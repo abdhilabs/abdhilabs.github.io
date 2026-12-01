@@ -1,0 +1,6 @@
+# Copy to .dev.vars (git-ignored) for `npx wrangler dev --env dev`.
+# These are Cloudflare's PUBLIC Turnstile test keys (always pass), not real secrets:
+# https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Any random local string. Generate one with: openssl rand -hex 32
+SESSION_SECRET=local-dev-only-change-me
