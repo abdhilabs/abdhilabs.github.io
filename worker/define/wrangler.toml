@@ -12,11 +12,13 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 
 # Routing lives here only; the code is route-agnostic (paths come from DEFINE_PATHS).
-# Current choice: custom domain on the existing abdhilabs.com zone. Cloudflare
-# creates the DNS record on the first `wrangler deploy`.
-routes = [{ pattern = "api.abdhilabs.com", custom_domain = true }]
-# If the site itself moves to Cloudflare, switch to a same-origin path route instead:
-# routes = [{ pattern = "abdhilabs.com/api/define", zone_name = "abdhilabs.com" }]
+# Same-origin path route on the abdhilabs.com zone. The site Worker owns
+# abdhilabs.com/*; this more specific pattern wins for /api/define, so the popup
+# calls fetch('/api/define') with no CORS. The route also works in front of any
+# other origin for the hostname, so it does not depend on the site migration.
+# The trailing * lets requests with a query string match too (route patterns
+# match the full URL); the code still only answers paths in DEFINE_PATHS.
+routes = [{ pattern = "abdhilabs.com/api/define*", zone_name = "abdhilabs.com" }]
 
 [ai]
 binding = "AI"
@@ -24,9 +26,10 @@ binding = "AI"
 [vars]
 MODEL = "@cf/google/gemma-4-26b-a4b-it"
 ENVIRONMENT = "production"
-ALLOWED_ORIGINS = "https://abdhilabs.com,https://www.abdhilabs.com"
+# www redirects to the apex (zone Redirect Rule), so only the apex calls this.
+ALLOWED_ORIGINS = "https://abdhilabs.com"
 ALLOW_SAME_ORIGIN = "true"
-DEFINE_PATHS = "/define,/api/define"
+DEFINE_PATHS = "/api/define"
 AI_TIMEOUT_MS = "5000"
 TURNSTILE_ACTION = "define"
 SESSION_TTL_SECONDS = "1800"
@@ -61,7 +64,7 @@ binding = "AI"
 [env.dev.vars]
 MODEL = "@cf/google/gemma-4-26b-a4b-it"
 ENVIRONMENT = "dev"
-ALLOWED_ORIGINS = "https://abdhilabs.com,https://www.abdhilabs.com"
+ALLOWED_ORIGINS = "https://abdhilabs.com"
 ALLOW_SAME_ORIGIN = "true"
 DEFINE_PATHS = "/define,/api/define"
 AI_TIMEOUT_MS = "5000"

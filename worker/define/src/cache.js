@@ -22,7 +22,7 @@ export async function cacheKey(model, word, sentence) {
 /**
  * Synthetic GET URL used as the Cache API key. Only reachable through the cache,
  * the Worker never serves this path.
- * @param {string} origin e.g. https://api.abdhilabs.com
+ * @param {string} origin e.g. https://abdhilabs.com
  * @param {string} key
  */
 export function cacheRequest(origin, key) {

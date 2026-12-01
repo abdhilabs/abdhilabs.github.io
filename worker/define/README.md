@@ -71,13 +71,17 @@ The Cache API only works when the Worker runs on a custom domain or zone route
 
 The code does not hard-code a hostname. Routing lives in `wrangler.toml`:
 
-- Now: custom domain `api.abdhilabs.com` (cross-origin, CORS allowlist:
-  `https://abdhilabs.com`, `https://www.abdhilabs.com`).
-- Later, if the site moves to Cloudflare: a same-origin route such as
-  `abdhilabs.com/api/define` (commented example in `wrangler.toml`). Same-origin requests
-  are accepted automatically because the request's own origin is allowed
-  (`ALLOW_SAME_ORIGIN`, default `"true"`), and `/api/define` is already in `DEFINE_PATHS`.
-  Turnstile hostnames follow the allowlist plus the Worker's own host.
+- Production: same-origin route `abdhilabs.com/api/define*` on the abdhilabs.com zone
+  (the `*` makes URLs with a query string match too).
+  The site Worker owns `abdhilabs.com/*`; Cloudflare picks the most specific route
+  pattern, so `/api/define` always reaches this Worker. The popup calls
+  `fetch('/api/define')`, so there is no CORS preflight.
+- The route also runs in front of whatever else serves the hostname, so it works
+  before and after the site's own hosting changes.
+- Allowed origin: `https://abdhilabs.com` only (`ALLOWED_ORIGINS`). `www` redirects to
+  the apex. The Origin check stays: browsers send `Origin` on same-origin POSTs, and
+  anything else gets 403. Turnstile hostnames follow the allowlist plus the Worker's own host.
+- `DEFINE_PATHS` is `/api/define` in production; the `dev` environment also accepts `/define`.
 - `localhost:3000` / `127.0.0.1:3000` are allowed only in the `dev` environment.
 
 ## Local development
@@ -109,7 +113,7 @@ Workers AI free daily allocation (about 31 lookups).
 
 One-time:
 
-1. Cloudflare dashboard → Turnstile → add a widget for `abdhilabs.com` (and `www` if used),
+1. Cloudflare dashboard → Turnstile → add a widget for the hostname `abdhilabs.com`,
    mode **Managed** or **Invisible**. Keep the site key for the frontend PR; the secret key
    goes into the Worker in step 3.
 2. `cd worker/define && yarn install && npx wrangler login`
@@ -123,12 +127,12 @@ yarn test
 npx wrangler deploy --env=""
 ```
 
-The first deploy attaches `api.abdhilabs.com` to the Worker. Smoke test from a terminal
+The first deploy attaches the route `abdhilabs.com/api/define*` to the Worker. Smoke test from a terminal
 (expected: 403 for a foreign origin, 401 without Turnstile for the real origin):
 
 ```sh
-curl -s -X POST https://api.abdhilabs.com/define -H 'Origin: https://evil.example' -H 'Content-Type: application/json' -d '{"v":1,"word":"ward","sentence":"on the ward"}'
-curl -s -X POST https://api.abdhilabs.com/define -H 'Origin: https://abdhilabs.com' -H 'Content-Type: application/json' -d '{"v":1,"word":"ward","sentence":"on the ward"}'
+curl -s -X POST https://abdhilabs.com/api/define -H 'Origin: https://evil.example' -H 'Content-Type: application/json' -d '{"v":1,"word":"ward","sentence":"on the ward"}'
+curl -s -X POST https://abdhilabs.com/api/define -H 'Origin: https://abdhilabs.com' -H 'Content-Type: application/json' -d '{"v":1,"word":"ward","sentence":"on the ward"}'
 ```
 
 Rollback: `npx wrangler rollback`. The site keeps working with the Worker down

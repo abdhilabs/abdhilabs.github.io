@@ -1,6 +1,6 @@
 // CORS and JSON response helpers.
 
-export const PROD_ORIGINS = ['https://abdhilabs.com', 'https://www.abdhilabs.com'];
+export const PROD_ORIGINS = ['https://abdhilabs.com'];
 export const DEV_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
 /** @param {{ ENVIRONMENT?: string, ALLOWED_ORIGINS?: string }} env */

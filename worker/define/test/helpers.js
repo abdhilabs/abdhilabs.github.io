@@ -37,7 +37,7 @@ export function makeEnv(overrides = {}) {
     RL_MINUTE: makeLimiter(true),
     MODEL: '@cf/google/gemma-4-26b-a4b-it',
     ENVIRONMENT: 'production',
-    ALLOWED_ORIGINS: 'https://abdhilabs.com,https://www.abdhilabs.com',
+    ALLOWED_ORIGINS: 'https://abdhilabs.com',
     AI_TIMEOUT_MS: '5000',
     TURNSTILE_ACTION: 'define',
     TURNSTILE_SECRET: 'test-turnstile-secret',
@@ -62,7 +62,7 @@ export function makeCtx() {
 
 export function defineRequest(body, {
   origin = ORIGIN, method = 'POST', contentType = 'application/json', headers = {},
-  turnstile = 'turnstile-token', url = 'https://api.abdhilabs.com/define',
+  turnstile = 'turnstile-token', url = 'https://abdhilabs.com/define',
 } = {}) {
   const h = { ...headers };
   if (turnstile) h['X-Turnstile-Token'] = turnstile;

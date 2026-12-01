@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Run the trap-sentence golden set against a running define endpoint.
 //
-//   node scripts/golden.mjs --endpoint https://api.abdhilabs.com/define
+//   node scripts/golden.mjs --endpoint https://abdhilabs.com/api/define
 //   node scripts/golden.mjs --endpoint http://localhost:8787/define --dev
 //
 // Intended for `npx wrangler dev --env dev` (calls Workers AI on the owner's

@@ -39,14 +39,9 @@ describe('CORS / Origin', () => {
     expect(res.headers.get('Access-Control-Max-Age')).toBe('86400');
   });
 
-  it('allows www', async () => {
-    const { res } = await call(defineRequest(BODY, { origin: 'https://www.abdhilabs.com' }));
-    expect(res.status).toBe(200);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://www.abdhilabs.com');
-  });
-
   it.each([
     ['other site', 'https://evil.example'],
+    ['www (redirects to the apex)', 'https://www.abdhilabs.com'],
     ['lookalike', 'https://abdhilabs.com.evil.example'],
     ['http scheme', 'http://abdhilabs.com'],
     ['missing', null],
@@ -88,12 +83,12 @@ describe('CORS / Origin', () => {
 
 describe('request validation', () => {
   it('404s other paths', async () => {
-    const res = await handleRequest(new Request('https://api.abdhilabs.com/', { headers: { Origin: ORIGIN } }), makeEnv(), makeCtx(), {});
+    const res = await handleRequest(new Request('https://abdhilabs.com/', { headers: { Origin: ORIGIN } }), makeEnv(), makeCtx(), {});
     expect(res.status).toBe(404);
   });
 
   it('accepts /api/define and respects DEFINE_PATHS', async () => {
-    const ok = await call(defineRequest(BODY, { url: 'https://api.abdhilabs.com/api/define' }));
+    const ok = await call(defineRequest(BODY, { url: 'https://abdhilabs.com/api/define' }));
     expect(ok.res.status).toBe(200);
     const only = makeEnv({ DEFINE_PATHS: '/api/define' });
     const res = await handleRequest(defineRequest(BODY), only, makeCtx(), { cache: makeCache(), fetchImpl: makeSiteverify() });
