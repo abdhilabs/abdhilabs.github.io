@@ -177,6 +177,8 @@ export async function handleRequest(request, env, ctx, deps = {}) {
       return error(504, 'model_timeout', 'The model took too long.', allowed, sessionHeaders);
     }
     if (err instanceof BadModelOutputError) {
+      // Shape only (types, keys, finish reason, token counts), never model text.
+      console.log(JSON.stringify({ event: 'bad_model_output', reason: err.message, shape: err.shape }));
       return error(502, 'bad_model_output', 'The model returned an unusable answer.', allowed, sessionHeaders);
     }
     return error(503, 'model_unavailable', 'The model is unavailable right now.', allowed, sessionHeaders);

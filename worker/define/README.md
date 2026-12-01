@@ -61,7 +61,7 @@ browser, not here, because MyMemory's free quota is per caller IP.
 
 Origin check → method/content-type/size → input validation → session or Turnstile
 (Siteverify, rate-limited per IP) → Cache API lookup → per-IP rate limit (cache misses
-only) → Workers AI (9 s timeout, no retry) → schema validation → cache (30 days) → JSON.
+only) → Workers AI (9 s timeout; one retry without JSON-schema options only if the model rejects them; reasoning off, 600-token budget) → tolerant parsing and validation → cache (30 days) → JSON.
 
 Cache key: `define:v1:<model>:<lowercased word>:<sha256(lowercased sentence)[0..32]>`.
 The Cache API only works when the Worker runs on a custom domain or zone route
