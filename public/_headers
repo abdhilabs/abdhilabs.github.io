@@ -9,7 +9,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://analytics.abdhilabs.com https://challenges.cloudflare.com; connect-src 'self' https://analytics.abdhilabs.com; frame-src https://challenges.cloudflare.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://analytics.abdhilabs.com https://challenges.cloudflare.com; connect-src 'self' https://analytics.abdhilabs.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; frame-src https://challenges.cloudflare.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
   Cache-Control: no-cache
 
 # Hashed build output: safe to cache for a year.
