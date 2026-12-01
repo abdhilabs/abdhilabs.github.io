@@ -6,7 +6,7 @@ This repository is the source for [abdhilabs.com](https://abdhilabs.com), Abdhi'
 
 - Create React App (`react-scripts` 5) with CRACO (`@craco/craco`). Scripts in `package.json` go through CRACO, not `react-scripts` directly.
 - React 19, React Router 7, Tailwind CSS, Radix UI, `react-markdown` + `remark-gfm`, and `react-helmet-async`.
-- Package manager: Yarn Classic (`yarn@1.22.22`). Use `yarn`, not npm. The production image builds with Node 20.
+- Package manager: Yarn Classic (`yarn@1.22.22`). Use `yarn`, not npm. The site builds with Node 20 (CI uses Node 20).
 - After the JS bundle is built, `scripts/prerender-routes.js` writes one HTML shell per route, plus `sitemap.xml` and `robots.txt`. It is hooked up as the `postbuild` script.
 
 Useful commands:
@@ -39,7 +39,28 @@ Do not put Reads articles under `public/blog/`. The prerender script rejects a p
 - Do not add a `Co-authored-by` trailer.
 - This is a public repository. Never commit secrets, credentials, `.env` files, server details, deploy host information, runbooks, or security docs. Keep that material out of the repo and out of PR descriptions.
 
-Do not change `deploy/` or GitHub Actions workflows unless Abdhi explicitly asks for that work.
+Do not change `wrangler.toml`, `public/_headers`, `worker/site/`, or GitHub Actions workflows unless Abdhi explicitly asks for that work. They control hosting and deploys.
+
+## Hosting and deploy
+
+The site is a Cloudflare Worker with Static Assets (`abdhilabs-site`), configured in the root `wrangler.toml`:
+
+- `build/` is served as static assets. `not_found_handling = "single-page-application"` serves `index.html` for browser navigations that match no file. `html_handling = "drop-trailing-slash"` serves `/blog` from `blog/index.html` and redirects `/blog/` to `/blog`, matching the canonical URLs.
+- `worker/site/index.js` runs only for requests that match no file and are not browser navigations. It returns a real 404 for missing files (`/static/*`, anything with an extension, `/api/*`) and the SPA shell otherwise.
+- `public/_headers` sets security headers, `Cache-Control: no-cache` for pages, and a one-year immutable cache for hashed `/static/*` files. Headers on responses built by the Worker script are set in `worker/site/index.js`; keep both lists in sync.
+- `abdhilabs.com/api/define` is a separate Worker (`worker/define/`) on a more specific route. It is deployed by hand, not by this workflow.
+- `www` to apex is a zone Redirect Rule in the Cloudflare dashboard, not code.
+
+Wrangler needs Node 22+, so it lives in `worker/site/package.json`, separate from the site's dependencies:
+
+```sh
+cd worker/site && yarn install
+yarn test                       # Worker unit tests
+yarn dev                        # serves ../../build locally (run `yarn build` at the root first)
+yarn check                      # wrangler deploy --dry-run
+```
+
+CI (`.github/workflows/build-and-deploy.yml`): every PR and push runs tests and the build. PRs upload a new Worker version without deploying it and smoke-test its Version URL (`scripts/smoke-test.sh`). Pushes to `main` deploy to production and smoke-test https://abdhilabs.com. Roll back with `wrangler rollback` or the Deployments tab in the Cloudflare dashboard.
 
 ## Verify
 
@@ -50,7 +71,7 @@ CI=true yarn test --watchAll=false
 yarn build
 ```
 
-`yarn build` must finish including prerender (it logs each route). For Reads content, also check the article at `/reads` and `/reads/<slug>` with `yarn start`.
+`yarn build` must finish including prerender (it logs each route). If you touched hosting files, also run the Worker checks above and `scripts/smoke-test.sh http://127.0.0.1:8787` against `yarn dev` in `worker/site`. For Reads content, also check the article at `/reads` and `/reads/<slug>` with `yarn start`.
 
 The CRACO dev server ignores `public/**`, so markdown changes under `public/reads/` may not hot-reload. Restart `yarn start` or do a hard refresh after editing an article.
 
