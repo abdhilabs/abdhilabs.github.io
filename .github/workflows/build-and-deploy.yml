@@ -1,32 +1,42 @@
 name: Build & Deploy
 
+# Site hosting: Cloudflare Worker with Static Assets (wrangler.toml).
+# - Pull requests and manual "preview" runs upload a new Worker version that
+#   is NOT deployed, then smoke-test its Version URL.
+# - Pushes to main (and manual "production" runs) deploy to abdhilabs.com and
+#   smoke-test the live site.
+# Secrets used (repository secrets, referenced only):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+
 on:
   push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "preview = upload a version with a Version URL; production = deploy to abdhilabs.com"
+        type: choice
+        options: ["preview", "production"]
+        default: "preview"
 
-# Main pushes share one queue so :latest is published in order.
-# In-progress runs, including deploys, are never cancelled.
+# Production deploys share one queue and are never cancelled.
 concurrency:
-  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'deploy-main' || format('ci-{0}', github.ref) }}
+  group: ${{ (github.event_name == 'push' || inputs.target == 'production') && 'deploy-main' || format('ci-{0}', github.ref) }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 env:
-  IMAGE: ghcr.io/abdhilabs/abdhilabs-site
+  WRANGLER_SEND_METRICS: "false"
 
 jobs:
   build:
-    name: Build image
+    name: Test and build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      actions: write # GitHub Actions layer cache
-      packages: write # push to GHCR; the push step is limited to main
+    timeout-minutes: 20
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
@@ -38,167 +48,198 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
-      - name: Docker metadata
-        id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+      - name: Set up Node 20
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          images: ${{ env.IMAGE }}
-          flavor: |
-            latest=false
-          tags: |
-            type=raw,value=${{ github.sha }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          node-version: 20
+          cache: yarn
 
-      - name: Build image
-        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+      - name: Install
+        run: yarn install --frozen-lockfile
+
+      - name: Test
+        run: CI=true yarn test --watchAll=false
+
+      - name: Build and prerender
+        env:
+          REACT_APP_UMAMI_URL: ${{ vars.REACT_APP_UMAMI_URL }}
+          REACT_APP_UMAMI_WEBSITE_ID: ${{ vars.REACT_APP_UMAMI_WEBSITE_ID }}
+        run: yarn build
+
+      - name: Upload build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          context: .
-          file: ./Dockerfile
-          load: true
-          push: false
-          # The docker exporter used by load cannot attach attestations.
-          provenance: false
-          sbom: false
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            REACT_APP_UMAMI_URL=${{ vars.REACT_APP_UMAMI_URL }}
-            REACT_APP_UMAMI_WEBSITE_ID=${{ vars.REACT_APP_UMAMI_WEBSITE_ID }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          name: site-build
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: Test nginx configuration
-        run: docker run --rm "${IMAGE}:${GITHUB_SHA}" nginx -t
-
-      - name: Log in to GHCR
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Push image
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          set -euo pipefail
-          docker push "${IMAGE}:${GITHUB_SHA}"
-          docker push "${IMAGE}:latest"
-
-  deploy:
-    name: Deploy
+  worker-check:
+    name: Worker tests and dry run
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: production
-    permissions:
-      contents: read
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker/site
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
         with:
           egress-policy: audit
 
-      - name: Require pinned host key
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Download build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-build
+          path: build/
+
+      # Wrangler needs Node 22+; the site itself builds with Node 20.
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: worker/site/yarn.lock
+
+      - name: Install Wrangler
+        run: yarn install --frozen-lockfile
+
+      - name: Worker unit tests
+        run: yarn test
+
+      - name: Wrangler dry run
+        run: yarn wrangler deploy --dry-run --config ../../wrangler.toml
+
+  preview:
+    name: Preview (Version URL)
+    needs: worker-check
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Download build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-build
+          path: build/
+
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: worker/site/yarn.lock
+
+      - name: Install Wrangler
+        working-directory: worker/site
+        run: yarn install --frozen-lockfile
+
+      - name: Upload version (not deployed)
+        id: upload
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: yarn
+          workingDirectory: worker/site
+          command: >-
+            versions upload --config ../../wrangler.toml
+            --preview-alias ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'manual' }}
+            --tag ${{ github.sha }}
+            --message "preview ${{ github.sha }}"
+
+      - name: Find Version URL
+        id: url
         env:
-          DEPLOY_HOST_FINGERPRINT: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
+          OUTPUT: ${{ steps.upload.outputs.command-output }}
+          DEPLOYMENT_URL: ${{ steps.upload.outputs.deployment-url }}
         run: |
           set -euo pipefail
-          if [[ -z "${DEPLOY_HOST_FINGERPRINT}" ]]; then
-            echo "Set the production secret DEPLOY_HOST_FINGERPRINT (SHA256:...) before deploying."
+          # Prefer the alias URL (stable per PR), then any workers.dev URL.
+          url="$(printf '%s\n' "$OUTPUT" | grep -oE 'https://(pr-[0-9]+|manual)-[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' | head -1 || true)"
+          [[ -n "$url" ]] || url="$(printf '%s\n' "$OUTPUT" | grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' | head -1 || true)"
+          [[ -n "$url" ]] || url="${DEPLOYMENT_URL}"
+          if [[ -z "$url" ]]; then
+            echo "No Version URL in Wrangler output. Is preview_urls enabled and a workers.dev subdomain set up?"
             exit 1
           fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Preview"
+            echo ""
+            echo "Version URL: $url"
+            echo ""
+            echo "Not deployed. Production is unchanged until this is merged to main."
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Connect to Tailscale
-        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-          # Optional, for tailnets that use Tailnet Lock.
-          statedir: /tmp/tailscale-state
+      - name: Smoke test preview
+        run: scripts/smoke-test.sh "${{ steps.url.outputs.url }}"
 
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+  deploy:
+    name: Deploy to Cloudflare
+    needs: worker-check
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'production' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://abdhilabs.com
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
         with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: deploy
-          port: ${{ secrets.DEPLOY_PORT }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          # Host key is pinned through the production environment secret.
-          fingerprint: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
-          # Forced command on the server. This string becomes SSH_ORIGINAL_COMMAND.
-          script: ${{ github.sha }}
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Download build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-build
+          path: build/
+
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: worker/site/yarn.lock
+
+      - name: Install Wrangler
+        working-directory: worker/site
+        run: yarn install --frozen-lockfile
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: yarn
+          workingDirectory: worker/site
+          command: deploy --config ../../wrangler.toml --message "main ${{ github.sha }}"
 
       - name: Smoke test production
-        run: |
-          set -euo pipefail
-          # Cache-Control plus a query avoids a stale Cloudflare hit.
-          # curl does not follow redirects.
-          body="$(mktemp)"
-          trap 'rm -f "$body"' EXIT
-
-          fetch() {
-            local path="$1"
-            local url="https://abdhilabs.com${path}?deploy=${GITHUB_SHA}"
-            local attempt code ok
-            ok=0
-            for attempt in 1 2 3 4 5 6 7 8 9 10; do
-              code="$(curl --silent --show-error --output "$body" --write-out '%{http_code}' \
-                --header 'Cache-Control: no-cache' \
-                --header 'Pragma: no-cache' \
-                --max-redirs 0 \
-                --connect-timeout 5 \
-                --max-time 15 \
-                "$url" || true)"
-              if [[ "$code" == "200" ]]; then
-                ok=1
-                break
-              fi
-              echo "attempt ${attempt}/10 ${url} -> ${code:-curl-failed}"
-              sleep 5
-            done
-            if [[ "$ok" -ne 1 ]]; then
-              echo "Smoke test failed for ${url}; expected HTTP 200 without following redirects"
-              exit 1
-            fi
-          }
-
-          require_snippet() {
-            local snippet="$1"
-            local label="$2"
-            if ! grep -F -q -- "$snippet" "$body"; then
-              echo "Smoke test failed for ${label}; body missing: ${snippet}"
-              exit 1
-            fi
-          }
-
-          check_page() {
-            local path="$1"
-            shift
-            fetch "$path"
-            local snippet
-            for snippet in "$@"; do
-              require_snippet "$snippet" "$path"
-            done
-            echo "OK ${path}"
-          }
-
-          check_page "/" \
-            '<title>Abdhi | iOS Engineer</title>' \
-            '<link rel="canonical" href="https://abdhilabs.com/" />'
-          check_page "/blog" \
-            '<title>Writing | Abdhi</title>' \
-            '<link rel="canonical" href="https://abdhilabs.com/blog" />'
-          check_page "/projects" \
-            '<title>Projects | Abdhi</title>' \
-            '<link rel="canonical" href="https://abdhilabs.com/projects" />'
-          check_page "/resume" \
-            '<title>Resume | Abdhi</title>' \
-            '<link rel="canonical" href="https://abdhilabs.com/resume" />'
-          check_page "/sitemap.xml" '<urlset'
-          check_page "/robots.txt" 'Sitemap:'
+        run: scripts/smoke-test.sh https://abdhilabs.com

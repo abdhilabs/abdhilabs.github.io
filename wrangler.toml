@@ -1,0 +1,30 @@
+# abdhilabs.com: Cloudflare Worker with Static Assets serving the CRA build.
+#
+# No account_id on purpose. CI passes CLOUDFLARE_ACCOUNT_ID; locally Wrangler
+# uses your own login. No secrets in this file.
+#
+# Wrangler itself is pinned in worker/site/package.json (it needs Node 22,
+# while the site builds with Node 20). Run it from there, for example:
+#   cd worker/site && yarn wrangler dev --config ../../wrangler.toml
+
+name = "abdhilabs-site"
+main = "worker/site/index.js"
+compatibility_date = "2026-11-30"
+
+# The production hostname is the route below. The plain workers.dev URL stays
+# off, but Version URLs stay on so CI can publish a preview of each PR.
+workers_dev = false
+preview_urls = true
+
+# Production traffic. abdhilabs.com/api/define is routed to the separate
+# abdhilabs-define Worker; the more specific route pattern wins.
+# www -> apex is a zone Redirect Rule, not this Worker (see AGENTS.md).
+routes = [{ pattern = "abdhilabs.com/*", zone_name = "abdhilabs.com" }]
+
+[assets]
+directory = "./build"
+binding = "ASSETS"
+# Navigations that match no file get /index.html (React Router takes over).
+not_found_handling = "single-page-application"
+# /blog serves blog/index.html; /blog/ and /blog/index.html redirect to /blog.
+html_handling = "drop-trailing-slash"
