@@ -5,7 +5,10 @@
 const STORAGE_KEY = 'abdhi:define:v1';
 const MAX_ENTRIES = 300;
 const DAY = 24 * 60 * 60 * 1000;
-export const TTL = { llm: 30 * DAY, fallback: 7 * DAY };
+const MINUTE = 60 * 1000;
+// A fallback answer usually means the Worker was briefly unavailable, so keep
+// it only for a few minutes; the next tap after that tries the Worker again.
+export const TTL = { llm: 30 * DAY, fallback: 10 * MINUTE };
 
 const memory = new Map();
 

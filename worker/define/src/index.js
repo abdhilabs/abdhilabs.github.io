@@ -16,7 +16,7 @@ import { DEFAULT_SESSION_TTL_SECONDS, issueSession, verifySession } from './sess
 import { verifyTurnstile } from './turnstile.js';
 
 export const DEFAULT_MODEL = '@cf/google/gemma-4-26b-a4b-it';
-export const DEFAULT_TIMEOUT_MS = 5000;
+export const DEFAULT_TIMEOUT_MS = 9000;
 export const DEFAULT_PATHS = ['/define', '/api/define'];
 
 /**
@@ -177,6 +177,8 @@ export async function handleRequest(request, env, ctx, deps = {}) {
       return error(504, 'model_timeout', 'The model took too long.', allowed, sessionHeaders);
     }
     if (err instanceof BadModelOutputError) {
+      // Shape only (types, keys, finish reason, token counts), never model text.
+      console.log(JSON.stringify({ event: 'bad_model_output', reason: err.message, shape: err.shape }));
       return error(502, 'bad_model_output', 'The model returned an unusable answer.', allowed, sessionHeaders);
     }
     return error(503, 'model_unavailable', 'The model is unavailable right now.', allowed, sessionHeaders);
@@ -199,7 +201,9 @@ export default {
     const started = Date.now();
     const res = await handleRequest(request, env, ctx);
     // Status and latency only. Never log the word, sentence, tokens or IP.
-    console.log(JSON.stringify({ status: res.status, ms: Date.now() - started }));
+    let code;
+    if (!res.ok) code = await res.clone().json().then((b) => b && b.error, () => undefined);
+    console.log(JSON.stringify({ status: res.status, ms: Date.now() - started, ...(code ? { error: code } : {}) }));
     return res;
   },
 };

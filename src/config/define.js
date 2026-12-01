@@ -15,7 +15,10 @@ export const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY ?? '0
 export const TURNSTILE_ACTION = 'define';
 
 // Give up on the Worker after this long and show the fallback instead.
-export const WORKER_TIMEOUT_MS = 6000;
+// Must exceed the Worker's own worst case (Siteverify 3 s + AI_TIMEOUT_MS 9 s),
+// otherwise the browser aborts first: the Worker's 504 and the session token it
+// issued are lost, and the next tap needs a new Turnstile token.
+export const WORKER_TIMEOUT_MS = 13000;
 
 // After a 429, skip the Worker for this long.
 export const RATE_LIMIT_SKIP_MS = 60_000;

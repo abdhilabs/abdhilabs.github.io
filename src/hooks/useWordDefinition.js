@@ -37,7 +37,11 @@ export default function useWordDefinition({ worker = defineWithWorker, fallback 
       if (ctrl.signal.aborted) return;
       // WorkerUnavailableError is the normal case; any other client error
       // still falls back rather than leaving the popup empty.
-      if (!(e instanceof WorkerUnavailableError) && process.env.NODE_ENV !== 'production') {
+      if (e instanceof WorkerUnavailableError) {
+        // Reason code only (e.g. model_timeout, turnstile_failed), never the
+        // word or sentence. Makes "why the fallback?" answerable from DevTools.
+        console.info(`define: using fallback (${e.reason})`);
+      } else if (process.env.NODE_ENV !== 'production') {
         console.warn('define: unexpected error, using fallback', e);
       }
       try {

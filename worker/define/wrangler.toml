@@ -30,9 +30,13 @@ ENVIRONMENT = "production"
 ALLOWED_ORIGINS = "https://abdhilabs.com"
 ALLOW_SAME_ORIGIN = "true"
 DEFINE_PATHS = "/api/define"
-AI_TIMEOUT_MS = "5000"
+AI_TIMEOUT_MS = "9000"
 TURNSTILE_ACTION = "define"
 SESSION_TTL_SECONDS = "1800"
+
+# Workers Logs (free tier). The Worker logs status, latency and error code only.
+[observability]
+enabled = true
 
 # Per-IP limits. Counts are per Cloudflare location and approximate.
 [[ratelimits]]
@@ -67,7 +71,7 @@ ENVIRONMENT = "dev"
 ALLOWED_ORIGINS = "https://abdhilabs.com"
 ALLOW_SAME_ORIGIN = "true"
 DEFINE_PATHS = "/define,/api/define"
-AI_TIMEOUT_MS = "5000"
+AI_TIMEOUT_MS = "9000"
 TURNSTILE_ACTION = "define"
 SESSION_TTL_SECONDS = "1800"
 TURNSTILE_MODE = "on"
