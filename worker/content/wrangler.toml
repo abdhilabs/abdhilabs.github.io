@@ -21,7 +21,7 @@ routes = [{ pattern = "abdhilabs.com/api/content*", zone_name = "abdhilabs.com" 
 [[d1_databases]]
 binding = "DB"
 database_name = "abdhilabs-content"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "77b348c1-fe61-43c4-af81-cc29e26a1b32"
 migrations_dir = "migrations"
 
 [observability]
