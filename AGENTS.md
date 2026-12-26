@@ -49,6 +49,7 @@ The site is a Cloudflare Worker with Static Assets (`abdhilabs-site`), configure
 - `worker/site/index.js` runs only for requests that match no file and are not browser navigations. It returns a real 404 for missing files (`/static/*`, anything with an extension, `/api/*`) and the SPA shell otherwise.
 - `public/_headers` sets security headers, `Cache-Control: no-cache` for pages, and a one-year immutable cache for hashed `/static/*` files. Headers on responses built by the Worker script are set in `worker/site/index.js`; keep both lists in sync.
 - `abdhilabs.com/api/define` is a separate Worker (`worker/define/`) on a more specific route. It is deployed by hand, not by this workflow.
+- `abdhilabs.com/api/content` is a separate Worker (`worker/content/`) with its own `wrangler.toml`, D1 binding and route, deployed by hand. The site falls back to repo posts when it is unreachable.
 - `www` to apex is a zone Redirect Rule in the Cloudflare dashboard, not code.
 
 Wrangler needs Node 22+, so it lives in `worker/site/package.json`, separate from the site's dependencies:
@@ -72,6 +73,8 @@ yarn build
 ```
 
 `yarn build` must finish including prerender (it logs each route). If you touched hosting files, also run the Worker checks above and `scripts/smoke-test.sh http://127.0.0.1:8787` against `yarn dev` in `worker/site`. For Reads content, also check the article at `/reads` and `/reads/<slug>` with `yarn start`.
+
+For the content API Worker: `cd worker/content && yarn test` and `yarn run check`. `yarn check` is Yarn's built-in integrity check, so use `yarn run check` for the Worker dry run.
 
 The CRACO dev server ignores `public/**`, so markdown changes under `public/reads/` may not hot-reload. Restart `yarn start` or do a hard refresh after editing an article.
 

@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `wrangler dev`. Never commit .dev.vars.
+# CONTENT_TOKEN is the bearer token for the write endpoints.
+CONTENT_TOKEN=local-dev-token-change-me
+# Comma-separated browser origins allowed to call the API during local dev,
+# e.g. http://localhost:3000. Leave empty for same-origin or CLI access.
+ALLOWED_ORIGINS=

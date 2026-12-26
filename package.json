@@ -65,7 +65,9 @@
     "start": "craco start",
     "build": "craco build",
     "postbuild": "node scripts/prerender-routes.js",
-    "test": "craco test"
+    "test": "craco test",
+    "content": "node scripts/content.mjs",
+    "seed:content": "node scripts/seed-content.mjs"
   },
   "browserslist": {
     "production": [

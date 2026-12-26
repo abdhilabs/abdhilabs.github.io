@@ -1,0 +1,28 @@
+# abdhilabs-content: posts API for abdhilabs.com, stored in D1.
+# No account_id on purpose: Wrangler reads it from `wrangler login` or the
+# CLOUDFLARE_ACCOUNT_ID variable in the deployer's own shell. No secrets here.
+#
+# Secret (set once with `wrangler secret put CONTENT_TOKEN`, never committed):
+#   CONTENT_TOKEN   bearer token for the write endpoints
+#
+# database_id is replaced with the real id from `wrangler d1 create` before the
+# first deploy. The placeholder is enough for local `wrangler dev --local`.
+
+name = "abdhilabs-content"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Same-origin route under /api/content. abdhilabs-site owns abdhilabs.com/*,
+# this more specific pattern wins for /api/content*, and it does not collide
+# with abdhilabs.com/api/define* (the separate abdhilabs-define Worker).
+routes = [{ pattern = "abdhilabs.com/api/content*", zone_name = "abdhilabs.com" }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "abdhilabs-content"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
