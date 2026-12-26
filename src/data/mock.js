@@ -4,10 +4,10 @@ import AGENT_SECTION from "./agentSection.json";
 
 export const profileData = {
   name: "Muhamad Riza Abdhi Purnama",
-  title: "iOS Engineer",
+  title: "Software Engineer – iOS",
   company: "Building apps at NBS(nbs.co.id)",
   location: "Bandung, Indonesia",
-  bio: "I'm an iOS engineer passionate about building <strong>seamless, high-performance apps</strong> that prioritize <strong>user experience</strong>, while ensuring <strong>clean, maintainable code</strong>. Known for a <strong>meticulous approach to best practices</strong> and delivering <strong>efficient, scalable, and well-structured solutions</strong>. Over the past <strong>4 years</strong>, I’ve delivered and maintained iOS apps across <strong>banking, e-commerce, fintech, media, and news</strong>.",
+  bio: "Software Engineer – iOS at NBS. Based in Bandung, Indonesia. I have built iOS apps since 2021 across <strong>banking, fintech, e-commerce, and media</strong>: some from initial setup to production release, others maintained with new features and bug fixes. Day to day I work in Swift and SwiftUI with MVVM. I build <strong>reusable UI components and internal design systems</strong>, and I review code for the projects I work on. Outside work, I build personal apps with <strong>TCA</strong> (Socgent, Blockr) and <strong>SwiftData</strong> (Socgent).",
   avatar: "images/img-avatar.webp",
   social: {
     twitter: "https://twitter.com/mrdhip",
@@ -22,12 +22,12 @@ export const resumeData = {
     {
       id: "1",
       company: "Nusantara Beta Studio (NBS)",
-      role: "Mobile Engineer – iOS",
+      role: "Software Engineer – iOS",
       period: "July 2021 — Present",
       description:
         "IT consulting firm specializing in mobile and web application development, UI/UX design, and end-to-end software delivery for startups and enterprises.",
       highlights: [
-        "Delivered multiple iOS applications across banking, e-commerce, fintech, media, and news domains",
+        "Delivered multiple iOS applications across banking, fintech, e-commerce, and media",
         "Built several projects from scratch, from initial setup to production release",
         "Conducted regular code reviews to improve code quality, maintainability, and best practices",
         "Built reusable UI components and internal design systems to improve development speed and consistency",

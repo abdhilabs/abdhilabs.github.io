@@ -6,7 +6,7 @@ import SiteFooter from './SiteFooter';
 
 const SITE_BASE = 'https://abdhilabs.com';
 const defaultTitle = 'Abdhi | iOS Engineer';
-const defaultDescription = 'Abdhi — iOS Engineer. Portfolio, writing, and projects. Building seamless, high-performance iOS apps with Swift and SwiftUI.';
+const defaultDescription = 'Abdhi — Software Engineer – iOS in Bandung, Indonesia. Swift and SwiftUI apps in production since 2021 for banking, fintech, e-commerce, and media.';
 
 const Layout = ({ children }) => {
   const [menuOpen, setMenuOpen] = useState(false);

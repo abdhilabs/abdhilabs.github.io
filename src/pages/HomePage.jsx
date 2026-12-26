@@ -11,10 +11,10 @@ import NewTabNote from '../components/common/NewTabNote';
 import { SOCIAL_LINKS } from '../data/navigation';
 
 const SPEC_CELLS = [
-  ['4 years', 'Shipping iOS in production'],
-  ['NBS', 'Mobile Engineer, iOS · since 2021'],
-  ['5 domains', 'Banking, e-commerce, fintech, media, news'],
-  ['Swift · SwiftUI', 'Daily stack, with TCA and SwiftData'],
+  ['5 years', 'iOS apps in production'],
+  ['NBS', 'Apps for banking, fintech, e-commerce, and media'],
+  ['From scratch', 'Apps taken from setup to production release'],
+  ['Swift · SwiftUI', 'Daily stack · MVVM architecture'],
 ];
 
 const HomePage = () => {
@@ -49,15 +49,14 @@ const HomePage = () => {
             <img className="avatar" src={profileData.avatar} width="44" height="44" alt="Abdhi" />
             <div>
               <p className="identity-name">{profileData.name}</p>
-              <p className="identity-meta">{profileData.title} · {profileData.location}</p>
+              <p className="identity-meta">{profileData.location}</p>
             </div>
           </div>
           <h1 className="t-display" id="hero-heading">
-            I build iOS apps that feel like they belong on the device.
+            Software Engineer – iOS
           </h1>
           <p className="hero-sub t-subhead">
-            iOS Engineer at NBS. Four years building Swift and SwiftUI apps for
-            banking, e-commerce, fintech, media, and news.
+            I argue with Xcode so you don’t have to.
           </p>
           <div className="hero-actions">
             <Link className="btn" to="/projects">See selected work</Link>

@@ -12,7 +12,7 @@ const SITE = 'https://abdhilabs.com';
 const BUILD_DIR = path.join(__dirname, '..', 'build');
 
 const HOME_DESCRIPTION =
-  'Abdhi — iOS Engineer. Portfolio, writing, and projects. Building seamless, high-performance iOS apps with Swift and SwiftUI.';
+  'Abdhi — Software Engineer – iOS in Bandung, Indonesia. Swift and SwiftUI apps in production since 2021 for banking, fintech, e-commerce, and media.';
 
 const STATIC_PAGES = [
   {
