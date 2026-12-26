@@ -1,0 +1,887 @@
+{
+  "generatedAt": "2026-12-26T04:01:56.740Z",
+  "widthChecks": [
+    {
+      "width": 320,
+      "route": "/",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "route": "/blog",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "route": "/reads",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "route": "/projects",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "route": "/resume",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/blog",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/reads",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/projects",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "route": "/resume",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/blog",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/reads",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/projects",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 640,
+      "route": "/resume",
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "clientWidth": 640,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/blog",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/reads",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/projects",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "route": "/resume",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/blog",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/reads",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/projects",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "route": "/resume",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "clientWidth": 1024,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/blog",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/reads",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/projects",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1200,
+      "route": "/resume",
+      "scrollWidth": 1200,
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/blog",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/blog/swift-concurrency",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/reads",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/reads/knowing-is-not-doing",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/projects",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "route": "/resume",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "ok": true
+    }
+  ],
+  "functional": {
+    "chrome": {
+      "navHeight": 48,
+      "navBackground": "rgba(255, 255, 255, 0.72)",
+      "navBackdrop": "saturate(1.8) blur(20px)",
+      "navPosition": "sticky",
+      "links": [
+        {
+          "text": "Writing",
+          "current": null
+        },
+        {
+          "text": "Reads",
+          "current": null
+        },
+        {
+          "text": "Projects",
+          "current": null
+        },
+        {
+          "text": "Resume",
+          "current": null
+        }
+      ],
+      "footer": true,
+      "footerYear": "© 2026 Muhamad Riza Abdhi Purnama",
+      "sidebar": false,
+      "themeToggle": false,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyColor": "rgb(29, 29, 31)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "rootClass": "light"
+    },
+    "activeNav": {
+      "/blog": {
+        "text": "Writing",
+        "barHeight": "2px",
+        "barColor": "rgb(29, 29, 31)",
+        "weight": "500",
+        "expected": "Writing"
+      },
+      "/blog/swift-concurrency": {
+        "text": "Writing",
+        "barHeight": "2px",
+        "barColor": "rgb(29, 29, 31)",
+        "weight": "500",
+        "expected": "Writing"
+      },
+      "/reads": {
+        "text": "Reads",
+        "barHeight": "2px",
+        "barColor": "rgb(29, 29, 31)",
+        "weight": "500",
+        "expected": "Reads"
+      },
+      "/reads/knowing-is-not-doing": {
+        "text": "Reads",
+        "barHeight": "2px",
+        "barColor": "rgb(29, 29, 31)",
+        "weight": "500",
+        "expected": "Reads"
+      },
+      "/projects": {
+        "text": "Projects",
+        "barHeight": "2px",
+        "barColor": "rgb(29, 29, 31)",
+        "weight": "500",
+        "expected": "Projects"
+      },
+      "/resume": {
+        "text": "Resume",
+        "barHeight": "2px",
+        "barColor": "rgb(29, 29, 31)",
+        "weight": "500",
+        "expected": "Resume"
+      },
+      "/": {
+        "text": "Abdhi",
+        "expected": null
+      }
+    },
+    "skipLink": {
+      "firstTab": {
+        "className": "skip-link",
+        "text": "Skip to content",
+        "top": "12px",
+        "outlineColor": "rgb(0, 113, 227)",
+        "outlineWidth": "2px"
+      },
+      "afterEnter": {
+        "hash": "#main",
+        "activeId": "main"
+      }
+    },
+    "tabOrder": [
+      {
+        "tag": "A",
+        "label": "Skip to content",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "Abdhi",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "Writing",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "Reads",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "Projects",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "Resume",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "See selected work",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      },
+      {
+        "tag": "A",
+        "label": "Read the writing",
+        "outline": "2px solid rgb(0, 113, 227)",
+        "offset": "3px"
+      }
+    ],
+    "reducedMotionDarkOS": {
+      "bodyBg": "rgb(255, 255, 255)",
+      "rootClass": "light",
+      "scrollBehavior": "auto",
+      "btnTransitionDuration": "1e-05s",
+      "btnTransform": "none",
+      "mediaMatchesReduce": true,
+      "mediaMatchesDark": true
+    },
+    "article": {
+      "h1": {
+        "size": "48px",
+        "family": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "weight": "600",
+        "lineHeight": "51.984px"
+      },
+      "prose": {
+        "size": "19px",
+        "family": "\"New York\", ui-serif, Georgia, \"Noto Serif\", Charter, \"Bitstream Charter\", serif",
+        "lineHeight": "30.02px",
+        "letterSpacing": "-0.057px",
+        "color": "rgb(29, 29, 31)"
+      },
+      "pre": {
+        "bg": "rgb(29, 29, 31)",
+        "color": "rgb(245, 245, 247)",
+        "overflowX": "auto",
+        "width": 680,
+        "scrollWidth": 680,
+        "clientWidth": 680,
+        "font": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "tocDisplay1440": "block",
+      "tocLinks": [
+        "#from-callbacks-to-asyncawait",
+        "#actors-for-thread-safety",
+        "#migration-strategy"
+      ],
+      "h2Ids": [
+        "from-callbacks-to-asyncawait",
+        "actors-for-thread-safety",
+        "migration-strategy"
+      ],
+      "proseWidth": 680,
+      "articleWidth": 680
+    },
+    "tocAt1200": {
+      "display": "block",
+      "position": "sticky",
+      "links": 3
+    },
+    "tocAt1024": {
+      "display": "none"
+    },
+    "homeCards": [
+      {
+        "title": "Socgent (opens in a new tab)",
+        "href": "https://github.com/abdhilabs/Socgent",
+        "target": "_blank",
+        "sourceHref": "https://github.com/abdhilabs/Socgent",
+        "sourceTarget": "_blank",
+        "sourceHeight": 44,
+        "points": [
+          {
+            "x": 254,
+            "y": 741.3203125,
+            "hit": "https://github.com/abdhilabs/Socgent"
+          },
+          {
+            "x": 254,
+            "y": 879.703125,
+            "hit": "https://github.com/abdhilabs/Socgent"
+          },
+          {
+            "x": 519.328125,
+            "y": 879.703125,
+            "hit": "https://github.com/abdhilabs/Socgent"
+          }
+        ],
+        "overlay": {
+          "inset": "0px",
+          "zIndex": "1"
+        }
+      },
+      {
+        "title": "Blockr (opens in a new tab)",
+        "href": "https://blockr.abdhilabs.com/",
+        "target": "_blank",
+        "sourceHref": "https://github.com/abdhilabs/Blockr",
+        "sourceTarget": "_blank",
+        "sourceHeight": 44,
+        "points": [
+          {
+            "x": 587.328125,
+            "y": 741.3203125,
+            "hit": "https://blockr.abdhilabs.com/"
+          },
+          {
+            "x": 587.328125,
+            "y": 879.703125,
+            "hit": "https://blockr.abdhilabs.com/"
+          },
+          {
+            "x": 852.65625,
+            "y": 879.703125,
+            "hit": "https://blockr.abdhilabs.com/"
+          }
+        ],
+        "overlay": {
+          "inset": "0px",
+          "zIndex": "1"
+        }
+      },
+      {
+        "title": "HeliqSDK (opens in a new tab)",
+        "href": "https://abdhilabs.github.io/heliq-sdk/",
+        "target": "_blank",
+        "sourceHref": "https://github.com/abdhilabs/heliq-sdk",
+        "sourceTarget": "_blank",
+        "sourceHeight": 44,
+        "points": [
+          {
+            "x": 920.65625,
+            "y": 741.3203125,
+            "hit": "https://abdhilabs.github.io/heliq-sdk/"
+          },
+          {
+            "x": 920.65625,
+            "y": 879.703125,
+            "hit": "https://abdhilabs.github.io/heliq-sdk/"
+          },
+          {
+            "x": 1186,
+            "y": 879.703125,
+            "hit": "https://abdhilabs.github.io/heliq-sdk/"
+          }
+        ],
+        "overlay": {
+          "inset": "0px",
+          "zIndex": "1"
+        }
+      }
+    ],
+    "mobileMenu": {
+      "buttonBox": {
+        "x": 336,
+        "y": 1.5,
+        "width": 44,
+        "height": 44
+      },
+      "buttonAria": {
+        "label": "Open menu",
+        "expanded": "false",
+        "controls": "mobile-menu",
+        "display": "flex"
+      },
+      "openState": {
+        "exists": true,
+        "roleLinks": [
+          "Home",
+          "Writing",
+          "Reads",
+          "Projects",
+          "Resume"
+        ],
+        "rowHeights": [
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "panelBox": {
+          "x": 0,
+          "y": 48,
+          "width": 390,
+          "height": 796,
+          "top": 48,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "activeText": "Home",
+        "activeIsFirstLink": true,
+        "bodyOverflow": "hidden",
+        "ariaExpanded": "true",
+        "ariaLabel": "Close menu",
+        "navLabel": "Mobile"
+      },
+      "shiftTabFromFirst": {
+        "text": "Email",
+        "isLast": true
+      },
+      "tabFromLast": {
+        "text": "Home",
+        "isFirst": true
+      },
+      "afterEscape": {
+        "panelGone": true,
+        "focusOnButton": true,
+        "overflow": "",
+        "ariaExpanded": "false"
+      },
+      "afterNav": {
+        "url": "/blog",
+        "panelGone": true,
+        "focusOnButton": true
+      }
+    }
+  },
+  "popupStates": {
+    "loading": {
+      "role": "dialog",
+      "kicker": "In context",
+      "word": "Concurrency",
+      "status": "Looking up…",
+      "live": true,
+      "closeLabel": "Close definition"
+    },
+    "llm": {
+      "kicker": "In context",
+      "word": "Concurrency",
+      "links": 0,
+      "box": {
+        "x": 186.9375,
+        "y": 332.46875,
+        "width": 340,
+        "height": 122.5,
+        "top": 332.46875,
+        "right": 526.9375,
+        "bottom": 454.96875,
+        "left": 186.9375
+      },
+      "dialogFocusedOnOpen": true,
+      "closedOnEscape": true
+    },
+    "fallback": {
+      "kicker": "Dictionary result — may not match this sentence.",
+      "badgeTestId": "Dictionary result — may not match this sentence.",
+      "word": "represents",
+      "senses": [
+        "nounThe property of being concurrent.",
+        "nounSomething that occurs or is present together with something else."
+      ],
+      "row": "Indonesian — konkurensi",
+      "links": [
+        {
+          "text": "Translate this sentence (opens in a new tab)",
+          "href": "https://translate.google.com/?sl=en&tl=id&op=translate&text=Swift%20Concurrency%20represents%20a%20major%20shift%20in%20how%20we%20write%20asynchronous%20code.",
+          "target": "_blank"
+        },
+        {
+          "text": "Wiktionary (opens in a new tab)",
+          "href": "https://en.wiktionary.org/wiki/represents",
+          "target": "_blank"
+        }
+      ],
+      "foot": "Definitions from Wiktionary (CC BY-SA 3.0).",
+      "closedByButton": true
+    },
+    "notfound": {
+      "kicker": "In context",
+      "meaning": "No definition found.",
+      "links": 2,
+      "foot": null,
+      "closedByOutsideClick": true
+    },
+    "invalid": {
+      "kicker": "In context",
+      "word": "shift",
+      "meaning": "Can’t look this up.",
+      "links": 0
+    },
+    "mobileSheet": {
+      "isSheet": true,
+      "role": "dialog",
+      "position": "fixed",
+      "box": {
+        "left": 0,
+        "right": 390,
+        "bottom": 844,
+        "width": 390,
+        "maxHeight": "590.8px"
+      },
+      "grabber": true,
+      "backdrop": true,
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "kicker": "AI definition · in context",
+      "word": "concurrency",
+      "meaning": "Simultaneous execution.",
+      "closedByButton": true
+    }
+  },
+  "axe": {
+    "1440 /": [],
+    "1440 /blog": [],
+    "1440 /blog/swift-concurrency": [],
+    "1440 /reads": [],
+    "1440 /reads/knowing-is-not-doing": [],
+    "1440 /projects": [],
+    "1440 /resume": [],
+    "390 /": [],
+    "390 /blog": [],
+    "390 /blog/swift-concurrency": [],
+    "390 /reads": [],
+    "390 /reads/knowing-is-not-doing": [],
+    "390 /projects": [],
+    "390 /resume": []
+  },
+  "states": {
+    "errorState": {
+      "notice": "Couldn’t load posts.Check your connection and try again.Try again",
+      "role": "alert",
+      "hasButton": true
+    },
+    "recovered": {
+      "rows": 4,
+      "noticeGone": true
+    },
+    "empty": {
+      "heading": "No posts yet",
+      "copy": "New writing will show up here. In the meantime, take a look at projects."
+    },
+    "emptyReads": {
+      "heading": "No reads yet",
+      "copy": "New reads will show up here. In the meantime, browse Writing."
+    },
+    "notFound": {
+      "heading": "Post not found",
+      "copy": "This post doesn’t exist or has been moved. Browse Writing.",
+      "title": "Post not found | Abdhi",
+      "robotsMeta": [
+        "index, follow",
+        "noindex"
+      ],
+      "canonicalLinks": [
+        "https://abdhilabs.com/blog/does-not-exist",
+        "https://abdhilabs.com/blog"
+      ]
+    },
+    "loading": {
+      "skeletonRows": 3,
+      "status": "Loading posts",
+      "skeletonHidden": "true"
+    }
+  }
+}

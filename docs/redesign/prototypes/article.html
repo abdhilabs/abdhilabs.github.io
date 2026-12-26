@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embracing Swift Concurrency | Abdhi</title>
+<meta name="description" content="A practical guide to async/await and actors in real-world iOS development.">
+<meta name="robots" content="noindex">
+<!-- Static design prototype for abdhilabs.com. Not production code. See ../../spec.md -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/prototype.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="home.html">Abdhi</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links"><li><a class="nav-link" href="writing.html" aria-current="page">Writing</a></li><li><a class="nav-link" href="reads.html">Reads</a></li><li><a class="nav-link" href="projects.html">Projects</a></li><li><a class="nav-link" href="resume.html">Resume</a></li></ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-icon-open"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6.5h13M3.5 13.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="menu-icon-close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-panel" id="mobile-menu" hidden>
+  <nav aria-label="Mobile">
+    <ul class="mobile-nav"><li><a href="home.html">Home<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="writing.html" aria-current="page">Writing<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="reads.html">Reads<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="projects.html">Projects<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="resume.html">Resume<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+  </nav>
+  <div class="mobile-panel-foot">
+    <a class="text-link" href="https://github.com/abdhilabs">GitHub</a>
+    <a class="text-link" href="https://twitter.com/mrdhip">X</a>
+    <a class="text-link" href="https://www.linkedin.com/in/rizaabdhi">LinkedIn</a>
+    <a class="text-link" href="mailto:rizaabdhi@gmail.com">Email</a>
+  </div>
+</div>
+<main id="main">
+<div class="container article-layout">
+  <article class="article-main">
+    <a class="kicker" href="writing.html"><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Writing</a>
+    <h1 class="t-title-1">Embracing Swift Concurrency</h1>
+    <p class="article-deck t-subhead">A practical guide to async/await and actors in real-world iOS development.</p>
+    <div class="article-meta">
+      <time datetime="2024-11-05">November 5, 2024</time><span class="dot" aria-hidden="true"></span>
+      <span><svg class="i16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.2 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 min read</span><span class="dot" aria-hidden="true"></span>
+      <span>By Abdhi</span>
+    </div>
+    <p class="reading-tip"><svg class="i16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg>Select a word to look it up in context.</p>
+    <div class="prose" id="article-body">
+<p>Swift Concurrency represents a major shift in how we write asynchronous code. Here's how we've adopted it in production.</p>
+<h2 id="from-callbacks-to-async-await">From Callbacks to Async/Await</h2>
+<p>The transformation is dramatic. Code that was once nested callbacks is now linear and readable.</p>
+<p>Before:</p>
+<pre><code class="language-swift">fetchUser { user in
+    fetchPosts(for: user) { posts in
+        updateUI(with: posts)
+    }
+}</code></pre>
+<p>After:</p>
+<pre><code class="language-swift">let user = await fetchUser()
+let posts = await fetchPosts(for: user)
+await updateUI(with: posts)</code></pre>
+<h2 id="actors-for-thread-safety">Actors for Thread Safety</h2>
+<p>Actors have eliminated entire categories of bugs related to data races. We've converted our core data managers to actors with excellent results.</p>
+<pre><code class="language-swift">actor DataManager {
+    private var cache: [String: Data] = [:]
+    
+    func getData(for key: String) -&gt; Data? {
+        cache[key]
+    }
+}</code></pre>
+<h2 id="migration-strategy">Migration Strategy</h2>
+<p>We took an incremental approach:</p>
+<ol><li>Start with new code</li><li>Gradually migrate existing async operations</li><li>Use <code>@MainActor</code> for UI code</li><li>Replace dispatch queues with actors</li></ol>
+<p>The result is cleaner, safer concurrent code that's easier to reason about.</p>
+    </div>
+    <div class="article-end">
+      <p class="t-label section-label">More in Writing</p>
+      <ul class="more-list"><li><a href="writing.html"><span><span class="more-title" style="display:block">Building Better iOS Apps with SwiftUI</span><span class="more-meta">Jun 15, 2025 · 1 min read</span></span><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="writing.html"><span><span class="more-title" style="display:block">iOS Performance Optimization Deep Dive</span><span class="more-meta">Feb 10, 2025 · 1 min read</span></span><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="writing.html"><span><span class="more-title" style="display:block">Growing as a Senior Engineer</span><span class="more-meta">Aug 20, 2024 · 1 min read</span></span><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+      <p style="margin-top:24px"><a class="link-arrow" href="writing.html"><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to Writing</a></p>
+    </div>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul><li><a href="#from-callbacks-to-async-await">From Callbacks to Async/Await</a></li><li><a href="#actors-for-thread-safety">Actors for Thread Safety</a></li><li><a href="#migration-strategy">Migration Strategy</a></li></ul>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-name">Abdhi</p>
+        <p class="footer-about">Muhamad Riza Abdhi Purnama — iOS Engineer in Bandung, Indonesia. Writing about Swift, SwiftUI, and the craft around them.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Site</h2>
+        <ul class="footer-links">
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="reads.html">Reads</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Elsewhere</h2>
+        <ul class="footer-links">
+          <li><a href="https://github.com/abdhilabs">GitHub</a></li>
+          <li><a href="https://twitter.com/mrdhip">X</a></li>
+          <li><a href="https://www.linkedin.com/in/rizaabdhi">LinkedIn</a></li>
+          <li><a href="mailto:rizaabdhi@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Muhamad Riza Abdhi Purnama</span>
+      <span>Type: SF Pro (system) with Inter fallback · New York / Georgia for reading · Geist Mono for code</span>
+    </div>
+  </div>
+</footer>
+<script>
+// Prototype-only mobile menu toggle. Production uses the accessible dialog
+// behaviour described in spec.md section 3.1 (focus trap, scroll lock).
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var panel = document.getElementById('mobile-menu');
+  if (!btn || !panel) return;
+  function setOpen(open) {
+    panel.hidden = !open;
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) { var first = panel.querySelector('a'); if (first) first.focus(); }
+  }
+  btn.addEventListener('click', function () { setOpen(panel.hidden); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+HTTP/2 200 
+etag: "xk8qrs5v5ued4t"
+server: Apple
+content-type: text/html; charset=utf-8
+x-trace-id: 4b8d11a986ecd33f4aae27ddd40b40a0
+x-span-id: 8baf8f89a41c4a4c
+x-a3enabled: 1
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+referrer-policy: no-referrer-when-downgrade
+x-routed-by: w3sh-ipad
+cache-control: public, must-revalidate, max-age=271
+expires: Sat, 26 Dec 2026 03:04:44 GMT
+date: Sat, 26 Dec 2026 03:00:13 GMT
+set-cookie: geo=ID; path=/; domain=.apple.com
+

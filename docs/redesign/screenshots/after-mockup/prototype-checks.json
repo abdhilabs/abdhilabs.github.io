@@ -1,0 +1,99 @@
+{
+  "homeDesktop": {
+    "fonts": [
+      "Inter:100 900:loaded",
+      "Geist Mono:400:unloaded",
+      "Geist Mono:500:unloaded"
+    ],
+    "linkDefault": {
+      "color": "rgb(0, 102, 204)",
+      "decoration": "none"
+    },
+    "linkHover": {
+      "color": "rgb(0, 79, 158)",
+      "decoration": "underline",
+      "chevTransform": "matrix(1, 0, 0, 1, 2, 0)"
+    },
+    "firstTab": {
+      "text": "Skip to content",
+      "cls": "skip-link",
+      "top": "12px",
+      "outline": "2px solid rgb(0, 113, 227)",
+      "offset": "3px"
+    },
+    "secondTab": {
+      "text": "Abdhi",
+      "cls": "wordmark",
+      "outline": "2px solid rgb(0, 113, 227)",
+      "offset": "3px"
+    },
+    "aria": {
+      "current": [
+        "Abdhi:page",
+        "Home:page"
+      ],
+      "imgAlts": [
+        "Abdhi"
+      ],
+      "blankNoRel": 0,
+      "h1Count": 1,
+      "btnHeights": [
+        0,
+        44
+      ]
+    }
+  },
+  "homeMobile": {
+    "hiddenBefore": true,
+    "open": {
+      "hidden": false,
+      "expanded": "true",
+      "label": "Close menu",
+      "panelHeight": 796,
+      "rows": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ],
+      "sw": 390
+    },
+    "hiddenAfterSecondClick": true
+  },
+  "articleMobile": {
+    "docScrollW": 390,
+    "innerW": 390,
+    "preClientW": 350,
+    "preScrollW": 362,
+    "preOverflowX": "auto",
+    "preBg": "rgb(29, 29, 31)",
+    "codeFont": "\"Geist Mono\", ui-monospace, \"SF Mono\", M",
+    "codeFontSize": "15px",
+    "paraSize": "18px",
+    "paraLineHeight": "28.8px",
+    "paraFont": "\"New York\", ui-serif, Georgia, \"Noto Serif\", Charter, \"Bitst",
+    "tocDisplay": "none",
+    "tocLinks": [
+      "#from-callbacks-to-async-await",
+      "#actors-for-thread-safety",
+      "#migration-strategy"
+    ],
+    "headingIds": [
+      "#from-callbacks-to-async-await",
+      "#actors-for-thread-safety",
+      "#migration-strategy"
+    ]
+  },
+  "articleDesktop": {
+    "tocDisplay": "block",
+    "tocSticky": "sticky",
+    "articleW": 680,
+    "h1Size": "48px",
+    "h1Lines": 2
+  },
+  "reducedMotion": {
+    "transitionDuration": "1e-05s",
+    "htmlScrollBehavior": "auto"
+  }
+}
