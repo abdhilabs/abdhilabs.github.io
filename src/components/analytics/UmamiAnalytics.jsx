@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { AB_VARIANT_TAG } from '../../ab/variant';
 
 const UMAMI_URL = process.env.REACT_APP_UMAMI_URL;
 const UMAMI_WEBSITE_ID = process.env.REACT_APP_UMAMI_WEBSITE_ID;
@@ -51,6 +52,9 @@ export default function UmamiAnalytics() {
       script.setAttribute('data-website-id', UMAMI_WEBSITE_ID);
       script.setAttribute('data-auto-track', 'false');
       script.setAttribute('data-do-not-track', 'true');
+      // Umami tags group every pageview and event under one A/B variant so the
+      // dashboard can compare design-a against design-b (Filter / Breakdown by Tag).
+      if (AB_VARIANT_TAG) script.setAttribute('data-tag', AB_VARIANT_TAG);
       script.onload = () => {
         if (!initialTrackDone.current) {
           initialTrackDone.current = true;

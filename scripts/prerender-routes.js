@@ -15,7 +15,11 @@ const path = require('path');
 const AGENT_SECTION = require('../src/data/agentSection.json');
 
 const SITE = 'https://abdhilabs.com';
-const BUILD_DIR = path.join(__dirname, '..', 'build');
+// PRERENDER_BUILD_DIR lets scripts/build-ab.js prerender each variant build
+// before the variant builds are merged; the normal build still uses build/.
+const BUILD_DIR = process.env.PRERENDER_BUILD_DIR
+  ? path.resolve(process.env.PRERENDER_BUILD_DIR)
+  : path.join(__dirname, '..', 'build');
 const CONTENT_API_BASE = (process.env.CONTENT_API_URL || `${SITE}/api/content`).replace(/\/+$/, '');
 const CONTENT_API_TIMEOUT_MS = 4000;
 

@@ -65,6 +65,8 @@
     "start": "craco start",
     "build": "craco build",
     "postbuild": "node scripts/prerender-routes.js",
+    "build:ab": "node scripts/build-ab.js",
+    "verify:ab": "node scripts/verify-ab.mjs",
     "test": "craco test",
     "content": "node scripts/content.mjs",
     "seed:content": "node scripts/seed-content.mjs"

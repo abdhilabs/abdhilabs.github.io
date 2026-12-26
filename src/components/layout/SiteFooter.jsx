@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { NAV_ITEMS, SOCIAL_LINKS } from '../../data/navigation';
+import { AB_VARIANT, AB_VARIANT_LABEL } from '../../ab/variant';
 import NewTabNote from '../common/NewTabNote';
 
 const SiteFooter = () => {
@@ -43,6 +44,9 @@ const SiteFooter = () => {
         </div>
         <div className="footer-bottom">
           <span>© {year} Muhamad Riza Abdhi Purnama</span>
+          {AB_VARIANT_LABEL && (
+            <span data-ab-variant={AB_VARIANT}>Design experiment · {AB_VARIANT_LABEL}</span>
+          )}
           <span>Type: SF Pro (system) with Inter fallback · New York / Georgia for reading · Geist Mono for code</span>
         </div>
       </div>
