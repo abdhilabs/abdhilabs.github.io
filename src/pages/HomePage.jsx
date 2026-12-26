@@ -12,8 +12,8 @@ import { SOCIAL_LINKS } from '../data/navigation';
 
 const SPEC_CELLS = [
   ['5 years', 'iOS apps in production'],
-  ['NBS since 2021', 'Apps for banking, fintech, e-commerce, and media'],
-  ['Design systems', 'Reusable UI components, built in-house'],
+  ['NBS', 'Apps for banking, fintech, e-commerce, and media'],
+  ['From scratch', 'Apps taken from setup to production release'],
   ['Swift · SwiftUI', 'Daily stack · MVVM architecture'],
 ];
 
