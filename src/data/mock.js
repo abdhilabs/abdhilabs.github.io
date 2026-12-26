@@ -13,7 +13,7 @@ export const profileData = {
     twitter: "https://twitter.com/mrdhip",
     github: "https://github.com/abdhilabs",
     linkedin: "https://www.linkedin.com/in/rizaabdhi",
-    email: "rizaabdhi@gmail.com"
+    email: "abdhi@abdhilabs.com"
   }
 };
 
