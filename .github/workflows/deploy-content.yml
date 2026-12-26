@@ -54,16 +54,11 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Apply migrations
-        run: yarn wrangler d1 execute abdhilabs-content --remote --file=migrations/0001_posts.sql
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-      - name: Seed posts
-        run: yarn wrangler d1 execute abdhilabs-content --remote --file=seed/posts.sql
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # The repository CLOUDFLARE_API_TOKEN has no D1 permission (the D1
+        # import call returns 10000), so schema changes are applied by hand
+        # with the Cloudflare connector or a token that has D1:Edit. This step
+        # only checks the local migration files still parse.
+        run: yarn run check
 
       - name: Deploy Worker
         run: yarn wrangler deploy --message "main ${{ github.sha }}"
