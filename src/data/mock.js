@@ -52,7 +52,7 @@ export const resumeData = {
     {
       id: "1",
       school: "Apple Developer Academy @Infinite Learning",
-      degree: "iOS Development Program",
+      degree: "Academy Program",
       period: "2022"
     },
     {
