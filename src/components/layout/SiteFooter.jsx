@@ -13,8 +13,7 @@ const SiteFooter = () => {
           <div>
             <p className="footer-name">Abdhi</p>
             <p className="footer-about">
-              Muhamad Riza Abdhi Purnama — Software Engineer – iOS in Bandung, Indonesia.
-              Writing about Swift, SwiftUI, and the craft around them.
+              Software Engineer – iOS · Bandung, Indonesia.
             </p>
           </div>
           <div>
