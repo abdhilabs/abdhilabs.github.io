@@ -3,6 +3,12 @@
  * title, description, canonical URL, and Open Graph / Twitter tags before JS.
  * Also writes sitemap.xml and robots.txt from the real routes and posts.
  * The React bundle is unchanged; Helmet still updates tags after hydration.
+ *
+ * Post routes come from the content API (`GET /api/content/posts?type=...`)
+ * when it answers. If it is unreachable or returns an unexpected payload, the
+ * build degrades to the markdown posts in public/<section>/ and says so in its
+ * log. Set CONTENT_API_URL to point at a different API base (for example a
+ * local `wrangler dev` while testing).
  */
 const fs = require('fs');
 const path = require('path');
@@ -10,6 +16,8 @@ const AGENT_SECTION = require('../src/data/agentSection.json');
 
 const SITE = 'https://abdhilabs.com';
 const BUILD_DIR = path.join(__dirname, '..', 'build');
+const CONTENT_API_BASE = (process.env.CONTENT_API_URL || `${SITE}/api/content`).replace(/\/+$/, '');
+const CONTENT_API_TIMEOUT_MS = 4000;
 
 const HOME_DESCRIPTION =
   'Abdhi — Software Engineer – iOS in Bandung, Indonesia. Swift and SwiftUI apps in production since 2021 for banking, fintech, e-commerce, and media.';
@@ -101,7 +109,7 @@ function isAgentAuthor(author) {
   return String(author || '').trim().toLowerCase() === 'agent';
 }
 
-function loadPosts(section) {
+function loadRepoPosts(section) {
   const postsDir = path.join(BUILD_DIR, section.dir);
   const listPath = path.join(postsDir, 'posts.json');
   const filenames = JSON.parse(fs.readFileSync(listPath, 'utf8'));
@@ -139,6 +147,70 @@ function loadPosts(section) {
       };
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+function apiPostToPage(post, section) {
+  const slug = typeof post?.slug === 'string' ? post.slug.trim() : '';
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error('invalid slug');
+  }
+  const isAgent = isAgentAuthor(post.author);
+  if (isAgent !== section.agentOnly) {
+    throw new Error(
+      isAgent
+        ? `${section.dir}/${slug} is marked author: agent; agent posts belong in ${AGENT_SECTION.slug}/`
+        : `${section.dir}/${slug} must be marked author: agent`
+    );
+  }
+  const title = post.title || 'Untitled';
+  return {
+    slug,
+    title,
+    pageTitle: `${title}${section.titleSuffix}`,
+    description:
+      post.description ||
+      (isAgent
+        ? `${title} — written by an AI agent, curated by Abdhi.`
+        : `${title} — by Abdhi, iOS Engineer.`),
+    author: isAgent ? AGENT_SECTION.postAuthor : 'Abdhi',
+    date: post.date || '',
+    route: `/${section.dir}/${slug}`,
+    output: path.join(section.dir, slug, 'index.html'),
+  };
+}
+
+async function fetchApiPosts(section) {
+  const url = `${CONTENT_API_BASE}/posts?type=${encodeURIComponent(section.dir)}`;
+  const response = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(CONTENT_API_TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const payload = await response.json();
+  if (!payload || !Array.isArray(payload.posts)) throw new Error('unexpected payload');
+
+  const posts = [];
+  for (const post of payload.posts) {
+    try {
+      posts.push(apiPostToPage(post, section));
+    } catch (error) {
+      console.warn(`[prerender] skipped a ${section.dir} post from the API: ${error.message}`);
+    }
+  }
+  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+async function loadPosts(section) {
+  try {
+    const posts = await fetchApiPosts(section);
+    console.log(`[prerender] content API answered for ${section.dir}: ${posts.length} post(s)`);
+    return { source: 'api', posts };
+  } catch (error) {
+    console.warn(
+      `[prerender] content API unavailable for ${section.dir} (${error.message}); using repo posts`
+    );
+    return { source: 'repo', posts: loadRepoPosts(section) };
+  }
 }
 
 function applyMeta(template, page) {
@@ -272,17 +344,18 @@ function writeRobots() {
   fs.writeFileSync(path.join(BUILD_DIR, 'robots.txt'), body);
 }
 
-function main() {
+async function main() {
   const templatePath = path.join(BUILD_DIR, 'index.html');
   if (!fs.existsSync(templatePath)) {
     throw new Error('build/index.html not found. Run this after craco build.');
   }
 
   const template = fs.readFileSync(templatePath, 'utf8');
-  const postsBySection = SECTIONS.map((section) => ({
-    section,
-    posts: loadPosts(section),
-  }));
+  const postsBySection = [];
+  for (const section of SECTIONS) {
+    const { source, posts } = await loadPosts(section);
+    postsBySection.push({ section, source, posts });
+  }
   const posts = postsBySection.flatMap(({ posts: sectionPosts }) => sectionPosts);
   const pages = [
     ...STATIC_PAGES.map((page) => ({
@@ -302,23 +375,23 @@ function main() {
   writeSitemap(pages);
   writeRobots();
 
-  postsBySection.forEach(({ section, posts: sectionPosts }) => {
-    const markdownLeft = fs
-      .readdirSync(path.join(BUILD_DIR, section.dir))
-      .filter((name) => name.endsWith('.md'));
-    if (markdownLeft.length !== sectionPosts.length) {
-      throw new Error(`Prerender removed or hid ${section.dir} markdown files`);
-    }
-  });
+  postsBySection
+    .filter(({ source }) => source === 'repo')
+    .forEach(({ section, posts: sectionPosts }) => {
+      const markdownLeft = fs
+        .readdirSync(path.join(BUILD_DIR, section.dir))
+        .filter((name) => name.endsWith('.md'));
+      if (markdownLeft.length !== sectionPosts.length) {
+        throw new Error(`Prerender removed or hid ${section.dir} markdown files`);
+      }
+    });
 
   console.log(`Prerendered ${pages.length} routes`);
   pages.forEach((page) => console.log(`  ${page.url} -> ${page.output}`));
   console.log('Wrote sitemap.xml and robots.txt');
 }
 
-try {
-  main();
-} catch (error) {
+main().catch((error) => {
   console.error(error.message);
   process.exit(1);
-}
+});
