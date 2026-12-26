@@ -53,10 +53,10 @@ const HomePage = () => {
             </div>
           </div>
           <h1 className="t-display" id="hero-heading">
-            Software Engineer – iOS
+            Arguing with Xcode
           </h1>
           <p className="hero-sub t-subhead">
-            I argue with Xcode so you don’t have to.
+            I build stuff. Then I keep it running.
           </p>
           <div className="hero-actions">
             <Link className="btn" to="/projects">See selected work</Link>
