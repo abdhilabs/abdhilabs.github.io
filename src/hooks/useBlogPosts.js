@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   calculateReadingTime,
   parseFrontmatter,
@@ -15,6 +15,7 @@ const useBlogPosts = (section = 'blog') => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [reloadToken, setReloadToken] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,9 +72,11 @@ const useBlogPosts = (section = 'blog') => {
     return () => {
       cancelled = true;
     };
-  }, [section]);
+  }, [section, reloadToken]);
 
-  return { posts, loading, error };
+  const reload = useCallback(() => setReloadToken((token) => token + 1), []);
+
+  return { posts, loading, error, reload };
 };
 
 export default useBlogPosts;

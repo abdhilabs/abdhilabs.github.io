@@ -7,7 +7,7 @@ export const profileData = {
   title: "iOS Engineer",
   company: "Building apps at NBS(nbs.co.id)",
   location: "Bandung, Indonesia",
-  bio: "I'm an iOS engineer passionate about building <b class=\"font-semibold text-gray-900 dark:text-gray-200\">seamless, high-performance apps</b> that prioritize <b class=\"font-semibold text-gray-900 dark:text-gray-200\">user experience</b>, while ensuring <b class=\"font-semibold text-gray-900 dark:text-gray-200\">clean, maintainable code</b>. Known for a <b class=\"font-semibold text-gray-900 dark:text-gray-200\">meticulous approach to best practices</b> and delivering <b class=\"font-semibold text-gray-900 dark:text-gray-200\">efficient, scalable, and well-structured solutions</b>. Over the past <b class=\"font-semibold text-gray-900 dark:text-gray-200\">4 years</b>, I’ve delivered and maintained iOS apps across <b class=\"font-semibold text-gray-900 dark:text-gray-200\">banking, e-commerce, fintech, media, and news</b>.",
+  bio: "I'm an iOS engineer passionate about building <strong>seamless, high-performance apps</strong> that prioritize <strong>user experience</strong>, while ensuring <strong>clean, maintainable code</strong>. Known for a <strong>meticulous approach to best practices</strong> and delivering <strong>efficient, scalable, and well-structured solutions</strong>. Over the past <strong>4 years</strong>, I’ve delivered and maintained iOS apps across <strong>banking, e-commerce, fintech, media, and news</strong>.",
   avatar: "images/img-avatar.webp",
   social: {
     twitter: "https://twitter.com/mrdhip",
