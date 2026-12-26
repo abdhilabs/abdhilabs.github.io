@@ -1,0 +1,1607 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "title": "Abdhi | iOS Engineer",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Muhamad Riza Abdhi Purnama",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Recent Writing",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Building Better iOS Apps with SwiftUI",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "iOS Performance Optimization Deep Dive",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Embracing Swift Concurrency",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Growing as a Senior Engineer",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Featured Projects",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Socgent",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Blockr",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "HeliqSDK",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 20,
+    "smallestTouch": 20,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog",
+    "width": 1440,
+    "title": "Writing | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Writing",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2025",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2024",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 18,
+    "smallestTouch": 24,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog/swift-concurrency",
+    "width": 1440,
+    "title": "Embracing Swift Concurrency | Abdhi",
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Writing",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2025",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2024",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H1",
+        "text": "Embracing Swift Concurrency",
+        "size": "30px",
+        "weight": "700",
+        "lineHeight": "36px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "From Callbacks to Async/Await",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Actors for Thread Safety",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Migration Strategy",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 19,
+    "smallestTouch": 24,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads",
+    "width": 1440,
+    "title": "Reads | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Reads",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2026",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 18,
+    "smallestTouch": 24,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads/knowing-is-not-doing",
+    "width": 1440,
+    "title": "Knowing is not doing | Reads · Abdhi",
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Reads",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2026",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H1",
+        "text": "Knowing is not doing",
+        "size": "30px",
+        "weight": "700",
+        "lineHeight": "36px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Learning feels like progress",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Old habits have evidence on their side",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Change comes from experience",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "One try is not enough",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Start with one action today",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Make the second time easier",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "The same gap shows up in teams",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "The point",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 20,
+    "smallestTouch": 20,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/projects",
+    "width": 1440,
+    "title": "Projects | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Projects",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "FEATURED",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Socgent",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Blockr",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "HeliqSDK",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 20,
+    "smallestTouch": 24,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/resume",
+    "width": 1440,
+    "title": "Resume | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Resume",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Experience",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Mobile Engineer – iOS",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Mobile Developer",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Education",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "iOS Development Program",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Mobile Development(Android) Track",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Bachelor's degree in Computer Science",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Skills",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 0,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 1440,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": false,
+    "interactive": 15,
+    "smallestTouch": 24,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "title": "Abdhi | iOS Engineer",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Muhamad Riza Abdhi Purnama",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Recent Writing",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Building Better iOS Apps with SwiftUI",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "iOS Performance Optimization Deep Dive",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Embracing Swift Concurrency",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Growing as a Senior Engineer",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Featured Projects",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Socgent",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Blockr",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "HeliqSDK",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 20,
+    "smallestTouch": 14,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog",
+    "width": 390,
+    "title": "Writing | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Writing",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2025",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2024",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 18,
+    "smallestTouch": 14,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog/swift-concurrency",
+    "width": 390,
+    "title": "Embracing Swift Concurrency | Abdhi",
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Writing",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2025",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2024",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H1",
+        "text": "Embracing Swift Concurrency",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "From Callbacks to Async/Await",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Actors for Thread Safety",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Migration Strategy",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 19,
+    "smallestTouch": 14,
+    "overflow": [
+      {
+        "selector": "div.flex-1.p-6.lg:p-12.block",
+        "right": 449.609375
+      },
+      {
+        "selector": "article.max-w-2xl",
+        "right": 425.609375
+      },
+      {
+        "selector": "div",
+        "right": 425.609375
+      },
+      {
+        "selector": "header.mb-8",
+        "right": 425.609375
+      },
+      {
+        "selector": "h1.text-2xl.lg:text-3xl.font-bold.text-gray-900.dark:text-white.mb-4",
+        "right": 425.609375
+      },
+      {
+        "selector": "div.flex.items-center.gap-4.text-sm.text-gray-500.dark:text-gray-500",
+        "right": 425.609375
+      },
+      {
+        "selector": "div.prose.prose-gray.dark:prose-invert.max-w-none.prose-headings:font-semibold.prose-h2:text-xl.prose-h2:mt-8.prose-h2:mb-4.prose-h2:text-gray-900.dark:prose-h2:text-white.prose-h3:text-lg.prose-h3:mt-6.prose-h3:mb-3.prose-h3:text-gray-900.dark:prose-h3:text-white.prose-p:text-gray-600.dark:prose-p:text-gray-400.prose-p:leading-relaxed.prose-p:my-4.prose-li:text-gray-600.dark:prose-li:text-gray-400.prose-li:my-1.prose-ul:my-4.prose-ol:my-4.prose-strong:text-gray-900.dark:prose-strong:text-white.prose-strong:font-semibold.prose-code:text-sm.prose-code:font-mono.prose-code:text-gray-800.dark:prose-code:text-gray-200.prose-code:bg-gray-100.dark:prose-code:bg-gray-800.prose-code:px-1.5.prose-code:py-0.5.prose-code:rounded.prose-code:before:content-none.prose-code:after:content-none.prose-pre:bg-gray-900.dark:prose-pre:bg-gray-950.prose-pre:text-gray-100.prose-pre:rounded-lg.prose-pre:my-6.prose-pre:p-4.prose-pre:overflow-x-auto.prose-a:text-blue-600.dark:prose-a:text-blue-400.prose-a:no-underline.hover:prose-a:underline.prose-a:font-medium.prose-blockquote:border-l-4.prose-blockquote:border-gray-300.dark:prose-blockquote:border-gray-700.prose-blockquote:pl-4.prose-blockquote:italic.prose-blockquote:text-gray-600.dark:prose-blockquote:text-gray-400.prose-hr:border-gray-200.dark:prose-hr:border-gray-800",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      },
+      {
+        "selector": "h2",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      },
+      {
+        "selector": "pre",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      },
+      {
+        "selector": "pre",
+        "right": 425.609375
+      },
+      {
+        "selector": "h2",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      },
+      {
+        "selector": "pre",
+        "right": 425.609375
+      },
+      {
+        "selector": "code.language-swift",
+        "right": 409.609375
+      },
+      {
+        "selector": "h2",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      },
+      {
+        "selector": "ol",
+        "right": 425.609375
+      },
+      {
+        "selector": "li",
+        "right": 425.609375
+      },
+      {
+        "selector": "li",
+        "right": 425.609375
+      },
+      {
+        "selector": "li",
+        "right": 425.609375
+      },
+      {
+        "selector": "li",
+        "right": 425.609375
+      },
+      {
+        "selector": "p",
+        "right": 425.609375
+      }
+    ],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads",
+    "width": 390,
+    "title": "Reads | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Reads",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2026",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 18,
+    "smallestTouch": 14,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads/knowing-is-not-doing",
+    "width": 390,
+    "title": "Knowing is not doing | Reads · Abdhi",
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Reads",
+        "size": "20px",
+        "weight": "700",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "2026",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H1",
+        "text": "Knowing is not doing",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Learning feels like progress",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Old habits have evidence on their side",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Change comes from experience",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "One try is not enough",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Start with one action today",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Make the second time easier",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "The same gap shows up in teams",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "The point",
+        "size": "20px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 20,
+    "smallestTouch": 14,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/projects",
+    "width": 390,
+    "title": "Projects | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Projects",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "FEATURED",
+        "size": "14px",
+        "weight": "600",
+        "lineHeight": "20px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(156, 163, 175)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Socgent",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Blockr",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "HeliqSDK",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 20,
+    "smallestTouch": 14,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/resume",
+    "width": 390,
+    "title": "Resume | Abdhi",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Resume",
+        "size": "24px",
+        "weight": "700",
+        "lineHeight": "32px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Experience",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Mobile Engineer – iOS",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Mobile Developer",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Education",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "iOS Development Program",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Mobile Development(Android) Track",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H3",
+        "text": "Bachelor's degree in Computer Science",
+        "size": "16px",
+        "weight": "600",
+        "lineHeight": "24px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "H2",
+        "text": "Skills",
+        "size": "18px",
+        "weight": "600",
+        "lineHeight": "28px",
+        "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "color": "rgb(17, 24, 39)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "bodyFont": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(10, 10, 10)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "paragraph": {
+      "width": 207,
+      "size": "11px",
+      "weight": "400",
+      "lineHeight": "16.5px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "mainWidth": 390,
+    "bodyBg": "rgb(255, 255, 255)",
+    "navVisible": true,
+    "interactive": 15,
+    "smallestTouch": 14,
+    "overflow": [],
+    "footer": false,
+    "focus": {
+      "size": "16px",
+      "weight": "400",
+      "lineHeight": "24px",
+      "family": "\"iA Writer Quattro\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "color": "rgb(107, 114, 128)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "consoleErrors": []
+  }
+]

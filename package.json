@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
     "@fontsource/geist-mono": "^5.2.7",
     "@hookform/resolvers": "^5.0.1",
     "@radix-ui/react-accordion": "^1.2.8",
@@ -64,7 +65,11 @@
     "start": "craco start",
     "build": "craco build",
     "postbuild": "node scripts/prerender-routes.js",
-    "test": "craco test"
+    "build:ab": "node scripts/build-ab.js",
+    "verify:ab": "node scripts/verify-ab.mjs",
+    "test": "craco test",
+    "content": "node scripts/content.mjs",
+    "seed:content": "node scripts/seed-content.mjs"
   },
   "browserslist": {
     "production": [

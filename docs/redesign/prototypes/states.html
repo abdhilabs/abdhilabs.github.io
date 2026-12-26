@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States &amp; tokens — abdhilabs.com redesign prototype</title>
+<meta name="robots" content="noindex">
+<!-- Static design prototype: component states and token sheet. See ../../spec.md -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/prototype.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="home.html">Abdhi</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="writing.html">Writing</a></li>
+        <li><a class="nav-link" href="reads.html">Reads</a></li>
+        <li><a class="nav-link" href="projects.html">Projects</a></li>
+        <li><a class="nav-link" href="resume.html">Resume</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6.5h13M3.5 13.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="container" style="padding-top:64px;padding-bottom:96px">
+
+  <p class="t-label section-label">Reference</p>
+  <h1 class="t-title-1">States &amp; tokens</h1>
+  <p class="t-subhead muted" style="margin-top:16px;max-width:640px">Frozen component states and the token sheet used by every prototype page. Production must provide these through real <code>:hover</code>, <code>:active</code>, <code>:focus-visible</code>, disabled, loading, empty and error behaviour. States are frozen here with helper classes (.is-hover, .is-active, .is-focus).</p>
+
+  <!-- ================================================================ colours -->
+  <section style="margin-top:72px" aria-labelledby="c-h">
+    <h2 class="t-title-2" id="c-h">Colour roles</h2>
+    <p class="t-footnote muted" style="margin:8px 0 24px">Ratio = WCAG 2.2 contrast against <code>#ffffff</code> unless stated. Full table: ../../contrast-report.md.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip-color" style="background:var(--color-bg)"></div><div class="meta"><strong>--color-bg</strong><code>#ffffff</code><span class="muted">Page canvas</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-bg-secondary)"></div><div class="meta"><strong>--color-bg-secondary</strong><code>#f5f5f7</code><span class="muted">Alternate band, grouped-list canvas</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-ink)"></div><div class="meta"><strong>--color-ink</strong><code>#1d1d1f</code><span class="muted">Primary text · 16.83:1 · 15.46:1 on alt</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-ink-secondary)"></div><div class="meta"><strong>--color-ink-secondary</strong><code>#6e6e73</code><span class="muted">Secondary text · 5.07:1 · 4.66:1 on alt</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-ink-tertiary)"></div><div class="meta"><strong>--color-ink-tertiary</strong><code>#86868b</code><span class="muted">Icons / large text only · 3.62:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-separator)"></div><div class="meta"><strong>--color-separator</strong><code>#d2d2d7</code><span class="muted">Decorative hairline only · 1.51:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-boundary)"></div><div class="meta"><strong>--color-boundary</strong><code>#86868b</code><span class="muted">Control outline · 3.62:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-fill)"></div><div class="meta"><strong>--color-fill</strong><code>#e8e8ed</code><span class="muted">Chips, tiles, skeleton · ink on it 13.78:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-link)"></div><div class="meta"><strong>--color-link</strong><code>#0066cc</code><span class="muted">Text links · 5.57:1 · 5.11:1 on alt</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-link-hover)"></div><div class="meta"><strong>--color-link-hover</strong><code>#004f9e</code><span class="muted">Link hover · 8.04:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-accent)"></div><div class="meta"><strong>--color-accent</strong><code>#0071e3</code><span class="muted">Primary fill · white text 4.70:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-accent-hover)"></div><div class="meta"><strong>--color-accent-hover</strong><code>#006edb</code><span class="muted">Fill hover · white 4.94:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-accent-press)"></div><div class="meta"><strong>--color-accent-press</strong><code>#0062c2</code><span class="muted">Fill pressed · white 5.96:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-accent-soft)"></div><div class="meta"><strong>--color-accent-soft</strong><code>#eaf3fd</code><span class="muted">Selected tint · ink 15.02:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-ink-surface)"></div><div class="meta"><strong>--color-ink-surface</strong><code>#1d1d1f</code><span class="muted">Code material · #f5f5f7 text 15.46:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-agent-bg)"></div><div class="meta"><strong>--color-agent-bg</strong><code>#fdf3df</code><span class="muted">Provenance badge · ink 6.79:1</span></div></div>
+      <div class="swatch"><div class="chip-color" style="background:var(--color-danger-bg)"></div><div class="meta"><strong>--color-danger-bg</strong><code>#fdf2f2</code><span class="muted">Error notice · ink #9b1c1c 7.44:1</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ type -->
+  <section style="margin-top:80px" aria-labelledby="t-h">
+    <h2 class="t-title-2" id="t-h">Type scale</h2>
+    <p class="t-footnote muted" style="margin:8px 0 16px">Desktop values shown; tokens step down at &lt;1024 and &lt;768. Tracking and leading are part of the token.</p>
+    <div class="type-row"><span class="t-display">Apps that feel native.</span><span class="spec-note">display · 56/1.07/600/-.005em · mob 36</span></div>
+    <div class="type-row"><span class="t-title-1">Embracing Swift Concurrency</span><span class="spec-note">title-1 · 48/1.083/600/-.002 · mob 32</span></div>
+    <div class="type-row"><span class="t-title-2">Selected work</span><span class="spec-note">title-2 · 32/1.125/600/.002 · mob 28</span></div>
+    <div class="type-row"><span class="t-title-3">Pomodoro focus timer</span><span class="spec-note">title-3 · 24/1.167/600/.009 · mob 21</span></div>
+    <div class="type-row"><span class="t-headline">iOS Performance Optimization Deep Dive</span><span class="spec-note">headline · 21/1.19/600/.011 · mob 19</span></div>
+    <div class="type-row"><span class="t-subhead">Articles on iOS development, Swift, and software engineering.</span><span class="spec-note">subhead · 21/1.19/400/.011</span></div>
+    <div class="type-row"><span>Production must provide these through real states. Select a word to look it up in context.</span><span class="spec-note">body · 17/1.47/400/-.022</span></div>
+    <div class="type-row"><span class="t-reading" style="max-width:420px">The transformation is dramatic. Code that was once nested callbacks is now linear and readable.</span><span class="spec-note">reading · serif · 19/1.58/400</span></div>
+    <div class="type-row"><span class="t-footnote muted">Nov 5, 2024 · 1 min read</span><span class="spec-note">footnote · 14/1.43/400/-.01</span></div>
+    <div class="type-row"><span class="t-caption muted">Type: SF Pro (system) with Inter fallback</span><span class="spec-note">caption · 12/1.33/400</span></div>
+    <div class="type-row"><span class="t-label muted">On this page</span><span class="spec-note">label · 13/1.38/600/.06em upper</span></div>
+  </section>
+
+  <!-- ================================================================ controls -->
+  <section style="margin-top:80px" aria-labelledby="b-h">
+    <h2 class="t-title-2" id="b-h">Buttons &amp; links</h2>
+    <div class="state-grid" style="margin-top:24px">
+      <div class="state-box"><span class="state-name">Button · default</span><a class="btn" href="#main">See selected work</a></div>
+      <div class="state-box"><span class="state-name">Button · hover</span><a class="btn is-hover" href="#main">See selected work</a></div>
+      <div class="state-box"><span class="state-name">Button · active</span><a class="btn is-active" href="#main">See selected work</a></div>
+      <div class="state-box"><span class="state-name">Button · focus-visible</span><a class="btn is-focus" href="#main">See selected work</a></div>
+      <div class="state-box"><span class="state-name">Button · disabled</span><button class="btn" type="button" disabled>See selected work</button></div>
+      <div class="state-box"><span class="state-name">Text link · default / hover</span><span><a class="text-link" href="#main">rizaabdhi@gmail.com</a> &nbsp; <a class="text-link is-hover" href="#main">hover</a></span></div>
+      <div class="state-box"><span class="state-name">Arrow link · default / hover / focus</span><span style="display:flex;gap:16px;flex-wrap:wrap"><a class="link-arrow" href="#main">All projects <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link-arrow is-hover" href="#main">Hover</a><a class="link-arrow is-focus" href="#main">Focus</a></span></div>
+      <div class="state-box state-canvas--alt"><span class="state-name">Badge &amp; chips</span><span style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge-agent"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="5" width="10" height="8" rx="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 5V2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6.1" cy="9" r="1" fill="currentColor"/><circle cx="9.9" cy="9" r="1" fill="currentColor"/></svg>AI-written, curated by Abdhi</span><span class="chip">SwiftUI</span><span class="chip">SwiftData</span></span></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ rows -->
+  <section style="margin-top:80px" aria-labelledby="r-h">
+    <h2 class="t-title-2" id="r-h">List row</h2>
+    <div class="state-grid" style="margin-top:24px">
+      <div class="state-box"><span class="state-name">Row · default</span>
+        <ul class="row-list"><li><a class="row" href="#main"><span class="row-date">Nov 5, 2024</span><span class="row-body"><span class="row-title">Embracing Swift Concurrency</span><span class="row-excerpt" style="display:block">A practical guide to async/await and actors in real-world iOS development.</span></span><span class="row-arrow"><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+      </div>
+      <div class="state-box"><span class="state-name">Row · hover</span>
+        <ul class="row-list"><li><a class="row is-hover" href="#main"><span class="row-date">Nov 5, 2024</span><span class="row-body"><span class="row-title">Embracing Swift Concurrency</span><span class="row-excerpt" style="display:block">A practical guide to async/await and actors in real-world iOS development.</span></span><span class="row-arrow"><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+      </div>
+      <div class="state-box"><span class="state-name">Row · focus-visible</span>
+        <ul class="row-list"><li><a class="row is-focus" href="#main"><span class="row-date">Nov 5, 2024</span><span class="row-body"><span class="row-title">Embracing Swift Concurrency</span><span class="row-excerpt" style="display:block">A practical guide to async/await and actors in real-world iOS development.</span></span><span class="row-arrow"><svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ list states -->
+  <section style="margin-top:80px" aria-labelledby="l-h">
+    <h2 class="t-title-2" id="l-h">Writing index · loading, empty, error, not found</h2>
+    <div class="state-grid" style="margin-top:24px">
+      <div class="state-box">
+        <span class="state-name">Loading · skeleton</span>
+        <div aria-hidden="true">
+          <div class="skeleton-row"><span class="skel-bar w60"></span><span><span class="skel-bar w90" style="display:block"></span><span class="skel-bar w60" style="display:block"></span></span></div>
+          <div class="skeleton-row"><span class="skel-bar w60"></span><span><span class="skel-bar w90" style="display:block"></span><span class="skel-bar w60" style="display:block"></span></span></div>
+          <div class="skeleton-row"><span class="skel-bar w60"></span><span><span class="skel-bar w90" style="display:block"></span><span class="skel-bar w60" style="display:block"></span></span></div>
+        </div>
+        <p class="t-footnote muted">Announce “Loading posts” once via role="status"; skeleton blocks are aria-hidden.</p>
+      </div>
+      <div class="state-box">
+        <span class="state-name">Error</span>
+        <div class="notice notice--error"><div><strong>Couldn’t load posts.</strong>Check your connection and try again.<div style="margin-top:12px"><button class="btn" type="button">Try again</button></div></div></div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">Empty</span>
+        <div class="empty"><h2>No posts yet</h2><p>New writing will show up here. In the meantime, take a look at <a class="text-link" href="projects.html">projects</a>.</p></div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">Post not found</span>
+        <div class="empty"><h2>Post not found</h2><p>This post doesn’t exist or has been moved. <a class="text-link" href="writing.html">Browse Writing</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ define popup -->
+  <section style="margin-top:80px" aria-labelledby="d-h">
+    <h2 class="t-title-2" id="d-h">Definition lookup · /api/define UI</h2>
+    <p class="t-footnote muted" style="margin:8px 0 24px">Sample results below are synthetic and exist only to review layout and states. The word, statuses and result kinds come from the existing hook (loading, llm, fallback, notfound, invalid).</p>
+    <div class="state-grid">
+      <div class="state-box">
+        <span class="state-name">Loading</span>
+        <div class="define-card" role="dialog" aria-label="Definition">
+          <button class="define-close" type="button" aria-label="Close definition"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <p class="define-kicker">In context</p>
+          <div class="define-head"><span class="define-word">concurrency</span></div>
+          <p class="define-status"><span class="spinner" aria-hidden="true"></span>Looking up…</p>
+        </div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">AI answer · llm</span>
+        <div class="define-card" role="dialog" aria-label="Definition">
+          <button class="define-close" type="button" aria-label="Close definition"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <p class="define-kicker">AI definition · in context</p>
+          <div class="define-head"><span class="define-word">concurrency</span><span class="define-pos">noun</span></div>
+          <p class="define-meaning">The ability of a program to run several tasks in overlapping periods of time, rather than one after another.</p>
+          <p class="define-example">“Swift Concurrency makes concurrent work easier to reason about.”</p>
+          <p class="define-row"><span class="k">Indonesian</span> — konkurensi</p>
+          <div class="define-links"><a href="#main">Translate this sentence</a><a href="#main">Wiktionary</a></div>
+          <p class="define-foot">AI-generated, may be imperfect.</p>
+        </div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">Dictionary fallback</span>
+        <div class="define-card" role="dialog" aria-label="Definition">
+          <button class="define-close" type="button" aria-label="Close definition"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <p class="define-kicker"><span class="warn">Dictionary result — may not match this sentence.</span></p>
+          <div class="define-head"><span class="define-word">concurrency</span></div>
+          <ol class="define-senses"><li><span class="pos">noun</span>The property of being concurrent.</li><li><span class="pos">noun</span>Something that occurs or is present together with something else.</li></ol>
+          <p class="define-row"><span class="k">Indonesian</span> — konkurensi</p>
+          <div class="define-links"><a href="#main">Translate this sentence</a><a href="#main">Wiktionary</a></div>
+          <p class="define-foot">Definitions from Wiktionary (CC BY-SA 3.0).</p>
+        </div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">No definition found</span>
+        <div class="define-card" role="dialog" aria-label="Definition">
+          <button class="define-close" type="button" aria-label="Close definition"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <p class="define-kicker">In context</p>
+          <div class="define-head"><span class="define-word">hyperliquid</span></div>
+          <p class="define-meaning">No definition found.</p>
+          <div class="define-links"><a href="#main">Translate this sentence</a><a href="#main">Wiktionary</a></div>
+        </div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">Invalid · can’t look this up</span>
+        <div class="define-card" role="dialog" aria-label="Definition">
+          <button class="define-close" type="button" aria-label="Close definition"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <p class="define-kicker">In context</p>
+          <div class="define-head"><span class="define-word">a1</span></div>
+          <p class="define-meaning">Can’t look this up.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="t-headline" style="margin-top:48px">Mobile: bottom sheet variant</h3>
+    <div class="phone" style="height:560px;margin-top:20px">
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0">
+        <div class="define-sheet" role="dialog" aria-label="Definition">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="define-card">
+            <button class="define-close" type="button" aria-label="Close definition"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <p class="define-kicker">AI definition · in context</p>
+            <div class="define-head"><span class="define-word">concurrency</span><span class="define-pos">noun</span></div>
+            <p class="define-meaning">The ability of a program to run several tasks in overlapping periods of time, rather than one after another.</p>
+            <p class="define-example">“Swift Concurrency makes concurrent work easier to reason about.”</p>
+            <p class="define-row"><span class="k">Indonesian</span> — konkurensi</p>
+            <div class="define-links"><a href="#main">Translate this sentence</a><a href="#main">Wiktionary</a></div>
+            <p class="define-foot">AI-generated, may be imperfect.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ navigation -->
+  <section style="margin-top:80px" aria-labelledby="n-h">
+    <h2 class="t-title-2" id="n-h">Mobile navigation</h2>
+    <div class="state-grid" style="margin-top:24px">
+      <div class="state-box" style="align-items:flex-start">
+        <span class="state-name">Mobile bar · default</span>
+        <div class="phone" style="height:120px">
+          <header class="site-nav" style="position:absolute">
+            <div class="container nav-inner">
+              <a class="wordmark" href="home.html">Abdhi</a>
+              <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6.5h13M3.5 13.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </div>
+          </header>
+        </div>
+      </div>
+      <div class="state-box" style="align-items:flex-start">
+        <span class="state-name">Mobile menu · open</span>
+        <div class="phone" style="height:520px;max-width:360px">
+          <header class="site-nav" style="position:absolute">
+            <div class="container nav-inner">
+              <a class="wordmark" href="home.html">Abdhi</a>
+              <button class="menu-btn" type="button" aria-label="Close menu" aria-expanded="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </div>
+          </header>
+          <div class="mobile-panel" style="left:0;right:0">
+            <nav aria-label="Mobile">
+              <ul class="mobile-nav">
+                <li><a href="home.html">Home<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="writing.html" aria-current="page">Writing<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="reads.html">Reads<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="projects.html">Projects<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                <li><a href="resume.html">Resume<svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              </ul>
+            </nav>
+            <div class="mobile-panel-foot">
+              <a class="text-link" href="#main">GitHub</a><a class="text-link" href="#main">X</a><a class="text-link" href="#main">LinkedIn</a><a class="text-link" href="#main">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="state-box">
+        <span class="state-name">Focus on ink surface</span>
+        <div style="background:var(--color-ink-surface);padding:20px;border-radius:12px;color:var(--color-on-ink)">
+          <p class="t-footnote" style="color:var(--color-on-ink-secondary);margin-bottom:8px">Inside a code block or dark tile the ring switches to #2997ff.</p>
+          <a class="is-focus on-ink-sample" href="#main" style="color:var(--color-on-ink-link)">focused link</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="t-footnote muted" style="margin-top:64px">Not verified here: real keyboard traversal, screen-reader announcements, and Safari/WebKit rendering. See ../../verification.md for the honest log.</p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 Muhamad Riza Abdhi Purnama</span>
+      <span>Static prototype · states and tokens</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

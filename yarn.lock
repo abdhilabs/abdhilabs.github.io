@@ -1353,6 +1353,11 @@
   resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.10.tgz#a2a1e3812d14525f725d011a73eceb41fef5bc1c"
   integrity sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==
 
+"@fontsource-variable/inter@^6.0.0":
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/inter/-/inter-6.0.0.tgz#fb326aa6c33d76406df02f2ff591d8cd824a0293"
+  integrity sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==
+
 "@fontsource/geist-mono@^5.2.7":
   version "5.2.7"
   resolved "https://registry.yarnpkg.com/@fontsource/geist-mono/-/geist-mono-5.2.7.tgz#b09411e793f4e13bff7e143abdfc8530da5cb6b4"

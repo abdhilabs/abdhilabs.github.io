@@ -1,119 +1,170 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ChevronRight, ArrowUpRight } from 'lucide-react';
 import { profileData, projectsData } from '../data/mock';
+import AGENT_SECTION from '../data/agentSection.json';
 import useBlogPosts from '../hooks/useBlogPosts';
-import { formatDate } from '../utils/blogUtils';
+import { projectStackLine } from '../utils/projectStack';
+import PostRow from '../components/blog/PostRow';
+import { PostEmptyState, PostErrorNotice, PostListSkeleton } from '../components/blog/PostStates';
+import NewTabNote from '../components/common/NewTabNote';
+import { SOCIAL_LINKS } from '../data/navigation';
+
+const SPEC_CELLS = [
+  ['5 years', 'iOS apps in production'],
+  ['NBS', 'Current employer · nbs.co.id'],
+  ['Maintenance', 'Feature work and bug fixes on live apps'],
+  ['Swift · SwiftUI', 'Daily stack · MVVM architecture'],
+];
 
 const HomePage = () => {
-  const { posts, loading } = useBlogPosts();
+  const { posts, loading, error, reload } = useBlogPosts();
   const recentPosts = posts.slice(0, 4);
-  const featuredProjects = projectsData.filter(p => p.featured);
+  const featuredProjects = projectsData.filter((project) => project.featured);
+  const email = profileData.social.email;
+
+  let writingBody;
+  if (loading) {
+    writingBody = <PostListSkeleton />;
+  } else if (error) {
+    writingBody = <PostErrorNotice onRetry={reload} />;
+  } else if (recentPosts.length === 0) {
+    writingBody = <PostEmptyState />;
+  } else {
+    writingBody = (
+      <ul className="row-list">
+        {recentPosts.map((post) => (
+          <PostRow key={post.id} post={post} to={`/blog/${post.slug}`} />
+        ))}
+      </ul>
+    );
+  }
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-12 lg:py-16">
-      {/* Hero Section */}
-      <section className="mb-16">
-        <div className="flex items-start gap-5 mb-6">
-          <img
-            src={profileData.avatar}
-            alt="Abdhi, iOS Engineer"
-            className="w-20 h-20 rounded-full object-cover ring-2 ring-gray-100 dark:ring-gray-800"
-          />
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-              {profileData.name}
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 mb-2">{profileData.company}</p>
-            <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-500">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>{profileData.location}</span>
+    <>
+      {/* Hero */}
+      <section className="hero" aria-labelledby="hero-heading">
+        <div className="container">
+          <div className="identity">
+            <img className="avatar" src={profileData.avatar} width="44" height="44" alt="Abdhi" />
+            <div>
+              <p className="identity-name">{profileData.name}</p>
+              <p className="identity-meta">{profileData.location}</p>
             </div>
           </div>
-        </div>
-        <p
-          className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg"
-          dangerouslySetInnerHTML={{ __html: profileData.bio }}
-        />
-      </section>
-
-      {/* Recent Writing */}
-      <section className="mb-16">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Writing</h2>
-          <Link
-            to="/blog"
-            className="flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors group"
-          >
-            View all
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-        </div>
-        <div className="space-y-1">
-          {loading ? (
-            <div className="text-gray-500 dark:text-gray-500">Loading posts...</div>
-          ) : (
-            recentPosts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/blog/${post.slug}`}
-                className="block group"
-              >
-                <article className="p-4 -mx-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-900/80 transition-colors duration-200">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-1">
-                        {post.title}
-                      </h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-500 line-clamp-1">
-                        {post.excerpt}
-                      </p>
-                    </div>
-                    <time className="text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap">
-                      {formatDate(post.date, { month: 'short', day: 'numeric', year: undefined })}
-                    </time>
-                  </div>
-                </article>
-              </Link>
-            ))
-          )}
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Featured Projects</h2>
-          <Link
-            to="/projects"
-            className="flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors group"
-          >
-            View all
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-        </div>
-        <div className="space-y-1">
-          {featuredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="p-4 -mx-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-900/80 transition-colors duration-200 group"
-            >
-              <div className="flex items-center gap-4">
-                <span className="text-2xl" role="img" aria-label={project.name}>
-                  {project.icon}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">{project.tagline}</p>
-                </div>
+          <h1 className="t-display" id="hero-heading">
+            Arguing with Xcode
+          </h1>
+          <p className="hero-sub t-subhead">
+            I build stuff. Then I keep it running.
+          </p>
+          <div className="hero-actions">
+            <Link className="btn" to="/projects">See selected work</Link>
+            <Link className="link-arrow" to="/blog">
+              Read the writing
+              <ChevronRight className="chev" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="spec-strip">
+            {SPEC_CELLS.map(([value, label]) => (
+              <div className="spec" key={value}>
+                <p className="spec-value">{value}</p>
+                <p className="spec-label">{label}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
-    </div>
+
+      {/* Selected work */}
+      <section className="band band--alt" aria-labelledby="work-heading">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="t-title-2" id="work-heading">Selected work</h2>
+            <Link className="link-arrow" to="/projects">
+              All projects
+              <ChevronRight className="chev" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="work-grid">
+            {featuredProjects.map((project) => (
+              <article className="pcard" key={project.id}>
+                <span className="app-icon" role="img" aria-label={project.name}>{project.icon}</span>
+                <div>
+                  <h3>
+                    <a href={project.link} target="_blank" rel="noopener noreferrer">
+                      {project.name}
+                      <NewTabNote />
+                    </a>
+                  </h3>
+                  <p className="tagline">{project.tagline}</p>
+                </div>
+                <p className="stack">{projectStackLine(project)}</p>
+                <div className="card-foot">
+                  <span className="card-go">
+                    View project
+                    <ChevronRight className="chev" aria-hidden="true" />
+                  </span>
+                  {project.github && (
+                    <a
+                      className="source-link"
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                      <ArrowUpRight className="i12" aria-hidden="true" />
+                      <NewTabNote />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Recent writing */}
+      <section className="band" aria-labelledby="writing-heading">
+        <div className="container container--narrow">
+          <div className="section-head">
+            <h2 className="t-title-2" id="writing-heading">Recent writing</h2>
+            <Link className="link-arrow" to="/blog">
+              All writing
+              <ChevronRight className="chev" aria-hidden="true" />
+            </Link>
+          </div>
+          {writingBody}
+          <p className="cross-link">
+            Longer pieces, written by an AI agent and curated by Abdhi:{' '}
+            <Link className="text-link" to={`/${AGENT_SECTION.slug}`}>{AGENT_SECTION.name}</Link>.
+          </p>
+        </div>
+      </section>
+
+      {/* Get in touch */}
+      <section className="contact-band" aria-labelledby="contact-heading">
+        <div className="container">
+          <h2 className="t-title-2" id="contact-heading">Get in touch</h2>
+          <p className="t-subhead contact-sub">The fastest way to reach me is email.</p>
+          <a className="email text-link" href={`mailto:${email}`}>{email}</a>
+          <div className="contact-links">
+            {SOCIAL_LINKS.filter((link) => link.external).map((link) => (
+              <a
+                key={link.label}
+                className="text-link"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+                <NewTabNote />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 

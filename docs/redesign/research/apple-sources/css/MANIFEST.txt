@@ -1,0 +1,7 @@
+homepage_styles_index_5yv5lhdf.built.css | https://www.apple.com/homepage/styles/index_5yv5lhdf.built.css | HTTP 200 | 4275 bytes | sha256 46ae83a6cf05b7ec1d1a2df32033a486974009adddf32170a65e95da060589b4
+v_homepage_a_styles_main.built.css | https://www.apple.com/v/homepage/a/styles/main.built.css | HTTP 200 | 127847 bytes | sha256 9aea5634635d497a393d1fd68b9bc826e28f705f1b85ec0209c4c33adf21a6a6
+v_homepage_a_styles_homepage.built.css | https://www.apple.com/v/homepage/a/styles/homepage.built.css | HTTP 200 | 33457 bytes | sha256 244e135261efcdff4c061d169f5a0e9363ea6edb7ee661ca20e7cb5ab3deed5b
+api-www_global-elements_global-header_v1_assets_globalheader.css | https://www.apple.com/api-www/global-elements/global-header/v1/assets/globalheader.css | HTTP 200 | 170263 bytes | sha256 46cb73c281d4f90434927cdfd107418c04dc72f9c24e7157d30e16d89182871d
+ac_localnav_9_styles_ac-localnav.built.css | https://www.apple.com/ac/localnav/9/styles/ac-localnav.built.css | HTTP 200 | 81358 bytes | sha256 d8166e1bcf726c8c1a2a6836ba610a217db047e9901aa361c2424e3c136e5e88
+newsroom_styles_global.built.css | https://www.apple.com/newsroom/styles/global.built.css | HTTP 200 | 120804 bytes | sha256 09750c048255c6cd80aabc924580fb097b3f4533ea2c4629cad412aef58744f5
+newsroom_styles_site.built.css | https://www.apple.com/newsroom/styles/site.built.css | HTTP 200 | 126543 bytes | sha256 7041a6105c01a37091673dfc3f7c49002524a6c4ccf9538dda71f1f3b32ced65

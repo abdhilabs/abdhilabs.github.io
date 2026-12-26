@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Server: Apple
+Date: Sat, 26 Dec 2026 02:58:32 GMT
+Content-Type: text/html
+Content-Length: 18134
+Last-Modified: Wed, 09 Dec 2026 08:48:04 GMT
+ETag: "46d6-6622f845df900"
+Accept-Ranges: bytes
+X-B3-TraceId: dad4763d7da27e3b
+Strict-Transport-Security: max-age=31536000
+Cache-Control: max-age=300, public
+Vary: Accept-Encoding
+Age: 102
+Via: http/1.1 sgsin4-xdc-mx-009.ts.apple.com (acdn/29.17865), https/1.1 sgsin4-edge-fx-027.ts.apple.com (acdn/29.17865)
+X-Cache: hit-fresh, miss
+CDNUUID: 3a2b9b62-4e41-40ad-8d29-e9f6f44873cd-1223790161
+Connection: keep-alive
+

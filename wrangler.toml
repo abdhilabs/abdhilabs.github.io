@@ -21,10 +21,22 @@ preview_urls = true
 # www -> apex is a zone Redirect Rule, not this Worker (see AGENTS.md).
 routes = [{ pattern = "abdhilabs.com/*", zone_name = "abdhilabs.com" }]
 
+# A/B experiment: share of new, non-crawler visitors assigned to variant B.
+# 0 sends everyone to variant A (rollback), 100 sends everyone except crawlers
+# to variant B. Read by worker/site/index.js; there is no effect until a build
+# made with `yarn build:ab` is deployed.
+[vars]
+AB_B_PERCENT = "50"
+
 [assets]
 directory = "./build"
 binding = "ASSETS"
-# Navigations that match no file get /index.html (React Router takes over).
-not_found_handling = "single-page-application"
+# not_found_handling = "none": requests that match no asset (including browser
+# navigations) reach the Worker script instead of getting an automatic SPA
+# fallback. That is what lets the Worker route A/B page shells by cookie.
+# Single-build deployments behave as before: existing route HTML files still
+# match asset-first and are served without the Worker, and the Worker serves
+# the root index.html shell for unknown routes.
+not_found_handling = "none"
 # /blog serves blog/index.html; /blog/ and /blog/index.html redirect to /blog.
 html_handling = "drop-trailing-slash"

@@ -1,0 +1,58 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/research/baseline-smoke/home-1440.png",
+    "metrics": {
+      "title": "Abdhi | iOS Engineer",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1245,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Muhamad Riza Abdhi Purnama"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/research/baseline-smoke/blog-1440.png",
+    "metrics": {
+      "title": "Writing | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 900,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Writing"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/research/baseline-smoke/home-390.png",
+    "metrics": {
+      "title": "Abdhi | iOS Engineer",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 1587,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Muhamad Riza Abdhi Purnama"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/research/baseline-smoke/blog-390.png",
+    "metrics": {
+      "title": "Writing | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 908,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Writing"
+    },
+    "consoleErrors": []
+  }
+]

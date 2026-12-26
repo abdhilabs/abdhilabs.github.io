@@ -1,0 +1,290 @@
+/* ============================================================================
+   abdhilabs.com redesign — design tokens (light theme only, v1)
+   ----------------------------------------------------------------------------
+   Reference implementation: docs/redesign/prototypes/ (links this file directly).
+   Evidence for every value: docs/redesign/design-direction.md,
+   docs/redesign/research/apple-principles.md and
+   docs/redesign/research/apple-sources/css/*.css (measured Apple web CSS).
+   Contrast ratios below are computed WCAG 2.2 relative-luminance values; the
+   full table with method is docs/redesign/contrast-report.md.
+
+   RULES
+   1. Components use semantic tokens (--color-*, --type-*, --space-*, ...) only.
+      Never hard-code a hex value in a component or utility.
+   2. #86868b (--color-ink-tertiary) is for non-text graphics and >=24px text
+      ONLY. It fails 4.5:1 for small text.
+   3. #d2d2d7 (--color-separator) is a decorative hairline. Interactive control
+      boundaries use --color-boundary (#86868b, 3.62:1 on white).
+   4. No dark theme in v1. Light is the default regardless of OS setting.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Fonts
+   --font-sans is the Apple system stack; Inter is the bundled fallback for
+   non-Apple platforms (SIL OFL, see prototypes/assets/fonts/Inter-OFL.txt).
+   Apple devices resolve -apple-system to SF Pro before Inter is consulted.
+   --font-reading is New York on Apple platforms, Georgia on Windows, and
+   Noto Serif / a system serif on Linux.
+   --font-mono is Geist Mono, already bundled in the repo (@fontsource/geist-mono).
+   ------------------------------------------------------------------------- */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-reading: "New York", ui-serif, Georgia, "Noto Serif", Charter,
+    "Bitstream Charter", serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* -------------------------------------------------------------------------
+     Neutral ramp — values marked (m) are measured in apple.com CSS bundles
+     found in research/apple-sources/css. Ratios are against #ffffff.
+     ----------------------------------------------------------------------- */
+  --gray-50: #fafafc;   /* (m) quiet surface tint */
+  --gray-100: #f5f5f7;  /* (m) secondary band / page canvas alternate */
+  --gray-200: #e8e8ed;  /* (m) filled chip, tile, skeleton */
+  --gray-300: #d2d2d7;  /* (m) decorative hairline separator — 1.51:1 */
+  --gray-400: #86868b;  /* (m) icon/chevron, large text, control boundary — 3.62:1 */
+  --gray-500: #6e6e73;  /* (m) secondary text — 5.07:1 (4.66:1 on gray-100) */
+  --gray-700: #424245;  /* (m) strong secondary on light surfaces — 10.01:1 */
+  --gray-800: #333336;  /* (m) raised surface on ink */
+  --gray-900: #1d1d1f;  /* (m) primary ink — 16.83:1 */
+  --gray-950: #161617;  /* (m) deepest ink press state */
+
+  /* -------------------------------------------------------------------------
+     Semantic colour roles (light)
+     ----------------------------------------------------------------------- */
+  --color-bg: #ffffff;
+  --color-bg-secondary: var(--gray-100);
+  --color-surface: #ffffff;
+
+  --color-ink: var(--gray-900);                 /* 16.83:1 on bg; 15.46:1 on bg-secondary */
+  --color-ink-secondary: var(--gray-500);       /* 5.07:1 on bg; 4.66:1 on bg-secondary */
+  --color-ink-tertiary: var(--gray-400);        /* 3.62:1 — non-text + large text only */
+  --color-ink-muted: var(--gray-500);           /* alias used in meta rows */
+
+  --color-separator: var(--gray-300);           /* decorative hairline only */
+  --color-boundary: var(--gray-400);            /* control borders: 3.62:1 on bg */
+  --color-fill: var(--gray-200);                /* chips, icon tiles, skeletons */
+  --color-fill-strong: #dcdce1;                 /* hover of neutral fill */
+
+  --color-link: #0066cc;                        /* 5.57:1 on bg; 5.11:1 on bg-secondary */
+  --color-link-hover: #004f9e;                  /* 8.04:1 on bg */
+  --color-accent: #0071e3;                      /* (m) primary button fill; #fff on it = 4.70:1 */
+  --color-accent-hover: #006edb;                /* (m) #fff on it = 4.94:1 */
+  --color-accent-press: #0062c2;                /* pressed state, #fff on it = 5.96:1 */
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #eaf3fd;                 /* selected row tint; ink on it = 15.02:1 */
+  --color-focus: #0071e3;                       /* focus ring on light surfaces = 4.70:1 */
+
+  /* Ink material: code blocks, dark tiles */
+  --color-ink-surface: var(--gray-900);
+  --color-ink-surface-raised: var(--gray-800);
+  --color-on-ink: #f5f5f7;                      /* 15.46:1 on ink-surface */
+  --color-on-ink-secondary: #a1a1a6;            /* 6.54:1 on ink-surface */
+  --color-on-ink-link: #2997ff;                 /* (m) 5.58:1 on ink-surface */
+  --color-focus-on-ink: #2997ff;                /* focus ring on ink = 5.58:1 */
+
+  /* Provenance (Reads: AI-written, curated by Abdhi) */
+  --color-agent-bg: #fdf3df;
+  --color-agent-border: #d9b877;
+  --color-agent-ink: #7a4a00;                   /* 6.79:1 on agent-bg */
+
+  /* Feedback */
+  --color-danger-ink: #9b1c1c;                  /* 7.44:1 on danger-bg */
+  --color-danger-bg: #fdf2f2;
+  --color-danger-border: #e7b4b4;
+
+  --color-selection-bg: #d6e8fb;
+
+  /* -------------------------------------------------------------------------
+     Type scale — sizes/line-heights/tracking follow Apple's measured web ramp
+     (recorded in research/apple-measured-values.md). Mobile values are the
+     :root defaults; tablet/desktop overrides at the end of this section.
+     ----------------------------------------------------------------------- */
+  --type-display-size: 36px;  --type-display-leading: 1.11; --type-display-tracking: -0.002em; --type-display-weight: 600;
+  --type-title-1-size: 32px;  --type-title-1-leading: 1.125; --type-title-1-tracking: -0.002em; --type-title-1-weight: 600;
+  --type-title-2-size: 28px;  --type-title-2-leading: 1.143; --type-title-2-tracking: 0.002em;  --type-title-2-weight: 600;
+  --type-title-3-size: 21px;  --type-title-3-leading: 1.19;  --type-title-3-tracking: 0.009em;  --type-title-3-weight: 600;
+  --type-headline-size: 19px; --type-headline-leading: 1.26; --type-headline-tracking: 0.011em;  --type-headline-weight: 600;
+  --type-subhead-size: 19px;  --type-subhead-leading: 1.26;  --type-subhead-tracking: 0.011em;  --type-subhead-weight: 400;
+  --type-body-size: 17px;     --type-body-leading: 1.47;     --type-body-tracking: -0.022em;    --type-body-weight: 400;
+  --type-reading-size: 18px;  --type-reading-leading: 1.6;   --type-reading-tracking: -0.003em; --type-reading-weight: 400;
+  --type-footnote-size: 14px; --type-footnote-leading: 1.43; --type-footnote-tracking: -0.01em;  --type-footnote-weight: 400;
+  --type-caption-size: 12px;  --type-caption-leading: 1.33;  --type-caption-tracking: 0;        --type-caption-weight: 400;
+  --type-label-size: 13px;    --type-label-leading: 1.38;    --type-label-tracking: 0.06em;     --type-label-weight: 600;
+  --type-code-size: 15px;     --type-code-leading: 1.6;      --type-code-tracking: 0;
+
+  /* -------------------------------------------------------------------------
+     Spacing — 4px base, 8px rhythm
+     ----------------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+  --space-13: 120px;
+  --space-14: 160px;
+
+  /* -------------------------------------------------------------------------
+     Layout
+     ----------------------------------------------------------------------- */
+  --content-max: 980px;   /* page grid, same as apple.com localnav content */
+  --measure: 680px;       /* article reading column */
+  --measure-list: 760px;  /* index list column */
+  --toc-width: 200px;
+  --gutter: 20px;
+  --nav-height: 48px;
+  --section-y: 64px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;       /* buttons (apple.com measured) */
+  --radius-md: 12px;      /* inputs, code blocks, inline tiles */
+  --radius-lg: 18px;      /* cards, grouped panels */
+  --radius-xl: 22px;      /* app-icon tile (measured 22px) */
+  --radius-pill: 980px;   /* (m) pill buttons */
+  --hairline: 1px;
+
+  /* -------------------------------------------------------------------------
+     Elevation — flat by default; shadows only for raised objects
+     ----------------------------------------------------------------------- */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.10);
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.12);
+
+  /* -------------------------------------------------------------------------
+     Motion — durations and curves taken from measured Apple CSS
+     (320ms cubic-bezier(0.4,0,0.6,1) localnav curtain; .24s
+     cubic-bezier(0.28,0.11,0.32,1) hover; .3s cubic-bezier(.25,.1,.3,1) transform)
+     ----------------------------------------------------------------------- */
+  --duration-1: 120ms;    /* press feedback */
+  --duration-2: 240ms;    /* hover, colour, focus */
+  --duration-3: 320ms;    /* popover, sheet, menu */
+  --ease-standard: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-out: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-transform: cubic-bezier(0.25, 0.1, 0.3, 1);
+
+  /* -------------------------------------------------------------------------
+     Focus
+     ----------------------------------------------------------------------- */
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 3px;
+  --focus-ring-on-ink: 2px solid var(--color-focus-on-ink);
+
+  --z-nav: 50;
+  --z-popover: 60;
+  --z-sheet: 70;
+}
+
+/* Tablet: >= 768px */
+@media (min-width: 768px) {
+  :root {
+    --type-display-size: 48px;
+    --type-title-1-size: 40px;
+    --type-title-2-size: 32px;
+    --type-title-3-size: 24px;
+    --type-headline-size: 21px;
+    --type-subhead-size: 21px;
+    --type-reading-size: 19px;
+    --gutter: 24px;
+  }
+}
+
+/* Desktop: >= 1024px */
+@media (min-width: 1024px) {
+  :root {
+    --type-display-size: 56px;  --type-display-leading: 1.07;
+    --type-title-1-size: 48px;  --type-title-1-leading: 1.083;
+    --type-title-2-size: 32px;  --type-title-2-leading: 1.125;
+    --type-title-3-size: 24px;  --type-title-3-leading: 1.167;
+    --type-headline-size: 21px; --type-headline-leading: 1.19;
+    --type-subhead-size: 21px;  --type-subhead-leading: 1.19;
+    --type-reading-size: 19px;  --type-reading-leading: 1.58;
+    --section-y: 96px;
+  }
+}
+
+/* ============================================================================
+   Base layer
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+  font-weight: var(--type-body-weight);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-selection-bg);
+  color: var(--color-ink);
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-xs);
+}
+.on-ink :focus-visible { outline: var(--focus-ring-on-ink); }
+
+/* Typography role classes — implementations may mirror these in Tailwind. */
+.t-display  { margin: 0; font: var(--type-display-weight) var(--type-display-size)/var(--type-display-leading) var(--font-sans); letter-spacing: var(--type-display-tracking); }
+.t-title-1  { margin: 0; font: var(--type-title-1-weight) var(--type-title-1-size)/var(--type-title-1-leading) var(--font-sans); letter-spacing: var(--type-title-1-tracking); }
+.t-title-2  { margin: 0; font: var(--type-title-2-weight) var(--type-title-2-size)/var(--type-title-2-leading) var(--font-sans); letter-spacing: var(--type-title-2-tracking); }
+.t-title-3  { margin: 0; font: var(--type-title-3-weight) var(--type-title-3-size)/var(--type-title-3-leading) var(--font-sans); letter-spacing: var(--type-title-3-tracking); }
+.t-headline { margin: 0; font: var(--type-headline-weight) var(--type-headline-size)/var(--type-headline-leading) var(--font-sans); letter-spacing: var(--type-headline-tracking); }
+.t-subhead  { margin: 0; font: var(--type-subhead-weight) var(--type-subhead-size)/var(--type-subhead-leading) var(--font-sans); letter-spacing: var(--type-subhead-tracking); }
+.t-body     { font-size: var(--type-body-size); line-height: var(--type-body-leading); letter-spacing: var(--type-body-tracking); }
+.t-footnote { margin: 0; font-size: var(--type-footnote-size); line-height: var(--type-footnote-leading); letter-spacing: var(--type-footnote-tracking); }
+.t-caption  { margin: 0; font-size: var(--type-caption-size); line-height: var(--type-caption-leading); letter-spacing: var(--type-caption-tracking); }
+.t-label    { margin: 0; font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: var(--type-label-weight); letter-spacing: var(--type-label-tracking); text-transform: uppercase; }
+.t-reading  { font-family: var(--font-reading); font-size: var(--type-reading-size); line-height: var(--type-reading-leading); letter-spacing: var(--type-reading-tracking); font-weight: var(--type-reading-weight); }
+
+/* Visually hidden but available to assistive tech */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion: keep state changes, remove movement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

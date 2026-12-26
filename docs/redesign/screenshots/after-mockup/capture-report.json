@@ -1,0 +1,374 @@
+[
+  {
+    "file": "home.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/home-1440.png",
+    "metrics": {
+      "title": "Abdhi | iOS Engineer",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 2918,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "I build iOS apps that feel like they belong on the device.",
+      "h1Size": "56px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 9
+    },
+    "errors": []
+  },
+  {
+    "file": "writing.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/blog-1440.png",
+    "metrics": {
+      "title": "Writing | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1516,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Writing",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "reads.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/reads-1440.png",
+    "metrics": {
+      "title": "Reads | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1510,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Reads",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "article.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/blog-swift-concurrency-1440.png",
+    "metrics": {
+      "title": "Embracing Swift Concurrency | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 2752,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Embracing Swift Concurrency",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": "\"New York\", ui-serif, Georgia, \"Noto Serif\", Charter, \"Bitst",
+      "proseSize": "19px",
+      "fonts": [
+        "Inter 100 900",
+        "Geist Mono 400"
+      ],
+      "count12px": 3
+    },
+    "errors": []
+  },
+  {
+    "file": "read.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/reads-knowing-is-not-doing-1440.png",
+    "metrics": {
+      "title": "Knowing is not doing | Reads · Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 5812,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Knowing is not doing",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": "\"New York\", ui-serif, Georgia, \"Noto Serif\", Charter, \"Bitst",
+      "proseSize": "19px",
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 3
+    },
+    "errors": []
+  },
+  {
+    "file": "projects.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/projects-1440.png",
+    "metrics": {
+      "title": "Projects | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1981,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Projects",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "resume.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/resume-1440.png",
+    "metrics": {
+      "title": "Resume | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 2256,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Resume",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "states.html",
+    "width": 1440,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/states-1440.png",
+    "metrics": {
+      "title": "States & tokens — abdhilabs.com redesign prototype",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 6664,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "States & tokens",
+      "h1Size": "48px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900",
+        "Geist Mono 400"
+      ],
+      "count12px": 64
+    },
+    "errors": []
+  },
+  {
+    "file": "home.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/home-390.png",
+    "metrics": {
+      "title": "Abdhi | iOS Engineer",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 4075,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "I build iOS apps that feel like they belong on the device.",
+      "h1Size": "36px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 9
+    },
+    "errors": []
+  },
+  {
+    "file": "writing.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/blog-390.png",
+    "metrics": {
+      "title": "Writing | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 2044,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Writing",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "reads.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/reads-390.png",
+    "metrics": {
+      "title": "Reads | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 2181,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Reads",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "article.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/blog-swift-concurrency-390.png",
+    "metrics": {
+      "title": "Embracing Swift Concurrency | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 3283,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Embracing Swift Concurrency",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": "\"New York\", ui-serif, Georgia, \"Noto Serif\", Charter, \"Bitst",
+      "proseSize": "18px",
+      "fonts": [
+        "Inter 100 900",
+        "Geist Mono 400"
+      ],
+      "count12px": 3
+    },
+    "errors": []
+  },
+  {
+    "file": "read.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/reads-knowing-is-not-doing-390.png",
+    "metrics": {
+      "title": "Knowing is not doing | Reads · Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 8188,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Knowing is not doing",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": "\"New York\", ui-serif, Georgia, \"Noto Serif\", Charter, \"Bitst",
+      "proseSize": "18px",
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 3
+    },
+    "errors": []
+  },
+  {
+    "file": "projects.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/projects-390.png",
+    "metrics": {
+      "title": "Projects | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 2823,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Projects",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "resume.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/resume-390.png",
+    "metrics": {
+      "title": "Resume | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 3539,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "Resume",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900"
+      ],
+      "count12px": 2
+    },
+    "errors": []
+  },
+  {
+    "file": "states.html",
+    "width": 390,
+    "outFile": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after-mockup/states-390.png",
+    "metrics": {
+      "title": "States & tokens — abdhilabs.com redesign prototype",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 11987,
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFont": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro",
+      "h1": "States & tokens",
+      "h1Size": "32px",
+      "h1Weight": "600",
+      "proseFont": null,
+      "proseSize": null,
+      "fonts": [
+        "Inter 100 900",
+        "Geist Mono 400"
+      ],
+      "count12px": 64
+    },
+    "errors": []
+  }
+]

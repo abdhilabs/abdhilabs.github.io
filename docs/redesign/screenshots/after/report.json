@@ -1,0 +1,198 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/home-1440.png",
+    "metrics": {
+      "title": "Abdhi | iOS Engineer",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 2938,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "I build iOS apps that feel like they belong on the device."
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/blog-1440.png",
+    "metrics": {
+      "title": "Writing | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1509,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Writing"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog/swift-concurrency",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/blog-swift-concurrency-1440.png",
+    "metrics": {
+      "title": "Embracing Swift Concurrency | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 2751,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Embracing Swift Concurrency"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/reads-1440.png",
+    "metrics": {
+      "title": "Reads | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1503,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Reads"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads/knowing-is-not-doing",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/reads-knowing-is-not-doing-1440.png",
+    "metrics": {
+      "title": "Knowing is not doing | Reads · Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 5819,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Knowing is not doing"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/projects",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/projects-1440.png",
+    "metrics": {
+      "title": "Projects | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 1978,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Projects"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/resume",
+    "width": 1440,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/resume-1440.png",
+    "metrics": {
+      "title": "Resume | Abdhi",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "docH": 2269,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Resume"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/home-390.png",
+    "metrics": {
+      "title": "Abdhi | iOS Engineer",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 4137,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "I build iOS apps that feel like they belong on the device."
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/blog-390.png",
+    "metrics": {
+      "title": "Writing | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 2038,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Writing"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/blog/swift-concurrency",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/blog-swift-concurrency-390.png",
+    "metrics": {
+      "title": "Embracing Swift Concurrency | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 3282,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Embracing Swift Concurrency"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/reads-390.png",
+    "metrics": {
+      "title": "Reads | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 2175,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Reads"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/reads/knowing-is-not-doing",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/reads-knowing-is-not-doing-390.png",
+    "metrics": {
+      "title": "Knowing is not doing | Reads · Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 8224,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Knowing is not doing"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/projects",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/projects-390.png",
+    "metrics": {
+      "title": "Projects | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 2823,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Projects"
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/resume",
+    "width": 390,
+    "file": "/root/projects/abdhilabs.github.io/docs/redesign/screenshots/after/resume-390.png",
+    "metrics": {
+      "title": "Resume | Abdhi",
+      "scrollW": 390,
+      "innerW": 390,
+      "docH": 3563,
+      "bodyBg": "rgb(255, 255, 255)",
+      "h1": "Resume"
+    },
+    "consoleErrors": []
+  }
+]

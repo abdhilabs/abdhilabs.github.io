@@ -1,142 +1,110 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Briefcase, GraduationCap, Mail } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { resumeData, profileData } from '../data/mock';
-import { Badge } from '../components/ui/badge';
-import { Button } from '../components/ui/button';
+import NewTabNote from '../components/common/NewTabNote';
 
-const ExperienceCard = ({ experience }) => {
-  return (
-    <div className="relative pl-6 pb-8 last:pb-0 group">
-      {/* Timeline line */}
-      <div className="absolute left-0 top-2 bottom-0 w-px bg-gray-200 dark:bg-gray-800 group-last:hidden" />
-      {/* Timeline dot */}
-      <div className="absolute left-[-3px] top-2 w-[7px] h-[7px] rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-blue-500 transition-colors" />
+const contactRows = [
+  { label: 'Email', href: `mailto:${profileData.social.email}`, external: false },
+  { label: 'GitHub', href: profileData.social.github, external: true },
+  { label: 'LinkedIn', href: profileData.social.linkedin, external: true },
+  { label: 'X', href: profileData.social.twitter, external: true },
+];
 
-      <div className="space-y-2">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white">{experience.role}</h3>
-            <p className="text-gray-600 dark:text-gray-400">{experience.company}</p>
-          </div>
-          <span className="text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap">
-            {experience.period}
-          </span>
-        </div>
-        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-          {experience.description}
-        </p>
-        {experience.highlights && (
-          <ul className="space-y-1">
-            {experience.highlights.map((highlight, index) => (
-              <li
-                key={index}
-                className="text-sm text-gray-500 dark:text-gray-500 flex gap-3 leading-relaxed"
-              >
-                <span className="text-gray-300 dark:text-gray-700 flex-shrink-0 leading-relaxed">
-                  •
-                </span>
-                <span className="flex-1">
-                  {highlight}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+const ExperienceEntry = ({ experience }) => (
+  <article className="entry">
+    <div className="entry-head">
+      <div>
+        <h3>{experience.role}</h3>
+        <p className="org">{experience.company}</p>
       </div>
+      <p className="period">{experience.period}</p>
     </div>
-  );
-};
+    <p className="desc">{experience.description}</p>
+    {experience.highlights && experience.highlights.length > 0 && (
+      <ul>
+        {experience.highlights.map((highlight, index) => (
+          <li key={index}>{highlight}</li>
+        ))}
+      </ul>
+    )}
+  </article>
+);
 
-const EducationCard = ({ education }) => {
-  return (
-    <div className="space-y-1">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-semibold text-gray-900 dark:text-white">{education.degree}</h3>
-          <p className="text-gray-600 dark:text-gray-400">{education.school}</p>
-        </div>
-        <span className="text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap">
-          {education.period}
-        </span>
+const EducationEntry = ({ education }) => (
+  <article className="entry">
+    <div className="entry-head">
+      <div>
+        <h3>{education.degree}</h3>
+        <p className="org">{education.school}</p>
       </div>
-      {education.description && (
-        <p className="text-sm text-gray-500 dark:text-gray-500">{education.description}</p>
-      )}
+      <p className="period">{education.period}</p>
     </div>
-  );
-};
+    {education.description && <p className="desc">{education.description}</p>}
+  </article>
+);
 
 const ResumePage = () => {
+  const email = profileData.social.email;
+
   return (
-    <div className="max-w-2xl mx-auto px-6 py-12 lg:py-16">
+    <>
       <Helmet titleTemplate="%s | Abdhi">
         <title>Resume</title>
         <meta name="description" content="Resume of Abdhi — iOS Engineer. Experience, education, and skills in Swift, SwiftUI, and mobile development." />
       </Helmet>
-      <header className="mb-10">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Resume</h1>
-        <p className="text-gray-600 dark:text-gray-400 mb-4">
-          A summary of my professional experience and education.
-        </p>
-        <Button
-          variant="outline"
-          size="sm"
-          className="gap-2 border-gray-200 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white"
-          onClick={() => window.open(`mailto:${profileData.social.email}`, '_blank')}
-        >
-          <Mail className="w-4 h-4" />
-          Get in touch
-        </Button>
-      </header>
 
-      {/* Experience */}
-      <section className="mb-12">
-        <div className="flex items-center gap-2 mb-6">
-          <Briefcase className="w-5 h-5 text-gray-400 dark:text-gray-600" />
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Experience</h2>
-        </div>
-        <div className="ml-2">
-          {resumeData.experience.map((exp) => (
-            <ExperienceCard key={exp.id} experience={exp} />
-          ))}
-        </div>
-      </section>
+      <div className="container resume-layout">
+        <aside className="resume-aside" aria-label="Contact">
+          <p className="name">{profileData.name}</p>
+          <p className="role">{profileData.title}</p>
+          <p className="loc">{profileData.location}</p>
+          <a className="btn" href={`mailto:${email}`}>Get in touch</a>
+          <ul className="resume-contacts">
+            {contactRows.map((row) => (
+              <li key={row.label}>
+                <a
+                  href={row.href}
+                  {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {row.label}
+                  <ArrowUpRight className="i12" aria-hidden="true" />
+                  {row.external && <NewTabNote />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
 
-      {/* Education */}
-      <section className="mb-12">
-        <div className="flex items-center gap-2 mb-6">
-          <GraduationCap className="w-5 h-5 text-gray-400 dark:text-gray-600" />
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Education</h2>
-        </div>
-        <div className="space-y-4">
-          {resumeData.education.map((edu) => (
-            <EducationCard key={edu.id} education={edu} />
-          ))}
-        </div>
-      </section>
+        <div className="resume-main">
+          <h1 className="t-title-1">Resume</h1>
+          <p className="subhead t-subhead">A summary of my professional experience and education.</p>
 
-      {/* Skills */}
-      <section>
-        <div className="flex items-center gap-2 mb-6">
-          <svg className="w-5 h-5 text-gray-400 dark:text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-          </svg>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Skills</h2>
+          <section className="resume-section" aria-labelledby="exp-h">
+            <h2 className="t-label section-label" id="exp-h">Experience</h2>
+            {resumeData.experience.map((experience) => (
+              <ExperienceEntry key={experience.id} experience={experience} />
+            ))}
+          </section>
+
+          <section className="resume-section" aria-labelledby="edu-h">
+            <h2 className="t-label section-label" id="edu-h">Education</h2>
+            {resumeData.education.map((education) => (
+              <EducationEntry key={education.id} education={education} />
+            ))}
+          </section>
+
+          <section className="resume-section" aria-labelledby="skills-h">
+            <h2 className="t-label section-label" id="skills-h">Skills</h2>
+            <div className="chip-row">
+              {resumeData.skills.map((skill) => (
+                <span className="chip" key={skill}>{skill}</span>
+              ))}
+            </div>
+          </section>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {resumeData.skills.map((skill) => (
-            <Badge
-              key={skill}
-              variant="secondary"
-              className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 font-normal border-0"
-            >
-              {skill}
-            </Badge>
-          ))}
-        </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 };
 
