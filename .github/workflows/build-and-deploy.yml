@@ -296,7 +296,10 @@ jobs:
           OUTPUT: ${{ steps.upload.outputs.command-output }}
         run: |
           set -euo pipefail
-          url="$(printf '%s\n' "$OUTPUT" | grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' | head -1 || true)"
+          # Prefer the immutable Version Preview URL of this version; fall back
+          # to any workers.dev URL Wrangler printed.
+          url="$(printf '%s\n' "$OUTPUT" | grep -oE 'Version Preview URL: https://[^ ]+' | head -1 | sed 's#^Version Preview URL: ##' || true)"
+          [[ -n "$url" ]] || url="$(printf '%s\n' "$OUTPUT" | grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' | head -1 || true)"
           if [[ -z "$url" ]]; then
             echo "No Version URL in Wrangler output. Is preview_urls enabled and a workers.dev subdomain set up?"
             exit 1
