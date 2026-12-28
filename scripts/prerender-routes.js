@@ -348,6 +348,65 @@ function writeRobots() {
   fs.writeFileSync(path.join(BUILD_DIR, 'robots.txt'), body);
 }
 
+function readContact() {
+  const raw = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'mock.js'), 'utf8');
+  const pick = (field) => {
+    const match = raw.match(new RegExp(`${field}:\\s*"([^"]+)"`));
+    return match ? match[1] : '';
+  };
+  return {
+    email: pick('email'),
+    github: pick('github'),
+    linkedin: pick('linkedin'),
+    twitter: pick('twitter'),
+  };
+}
+
+// llms.txt: a plain-markdown index for LLM crawlers and assistants. Kept in
+// sync with the build because it is generated from the same pages that are
+// prerendered; nothing here is hand-maintained.
+function writeLlms(postsBySection) {
+  const contact = readContact();
+  const lines = [
+    '# Abdhi — Software Engineer, iOS',
+    '',
+    '> Software Engineer – iOS at NBS in Bandung, Indonesia. Swift and SwiftUI apps in production since 2021 for banking, fintech, e-commerce, and media. I build stuff, then I keep it running.',
+    '',
+    '## Pages',
+    '',
+  ];
+
+  STATIC_PAGES.forEach((page) => {
+    const label = page.route === '/' ? 'Home' : page.title.split(' | ')[0] || page.route;
+    lines.push(`- [${label}](${canonicalUrl(page.route)}): ${page.description}`);
+  });
+
+  postsBySection.forEach(({ section, posts }) => {
+    const isAgent = section.agentOnly;
+    lines.push('', isAgent ? `## ${AGENT_SECTION.name}` : `## ${section.dir[0].toUpperCase()}${section.dir.slice(1)}`, '');
+    if (isAgent) {
+      lines.push(`${AGENT_SECTION.intro}`, '');
+    }
+    posts.forEach((post) => {
+      const date = post.date ? ` (${post.date})` : '';
+      lines.push(`- [${post.title}](${canonicalUrl(post.route)}): ${post.description}${date}`);
+    });
+  });
+
+  lines.push('', '## Contact', '');
+  if (contact.email) lines.push(`- Email: ${contact.email}`);
+  if (contact.github) lines.push(`- GitHub: ${contact.github}`);
+  if (contact.linkedin) lines.push(`- LinkedIn: ${contact.linkedin}`);
+  if (contact.twitter) lines.push(`- X: ${contact.twitter}`);
+  lines.push('');
+
+  const body = lines.join('\n');
+  fs.writeFileSync(path.join(BUILD_DIR, 'llms.txt'), body);
+  if (!body.startsWith('# Abdhi') || !body.includes(canonicalUrl('/blog'))) {
+    throw new Error('llms.txt was not written correctly');
+  }
+}
+
 async function main() {
   const templatePath = path.join(BUILD_DIR, 'index.html');
   if (!fs.existsSync(templatePath)) {
@@ -378,6 +437,7 @@ async function main() {
   pages.forEach((page) => writePage(template, page));
   writeSitemap(pages);
   writeRobots();
+  writeLlms(postsBySection);
 
   postsBySection
     .filter(({ source }) => source === 'repo')
