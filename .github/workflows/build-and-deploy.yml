@@ -66,6 +66,12 @@ jobs:
           REACT_APP_UMAMI_WEBSITE_ID: ${{ vars.REACT_APP_UMAMI_WEBSITE_ID }}
         run: yarn build
 
+      # Proves scripts/smoke-test.sh still fails on a dead route, a missing
+      # asset, a wrong header and a real 403, and that a Cloudflare bot
+      # challenge is reported as unverified instead of passing.
+      - name: Smoke test self-test
+        run: node scripts/smoke-test.selftest.mjs
+
       - name: Upload build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -266,6 +272,49 @@ jobs:
         working-directory: worker/site
         run: yarn install --frozen-lockfile
 
+      - name: Upload version (not deployed)
+        id: upload
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: yarn
+          workingDirectory: worker/site
+          command: >-
+            versions upload --config ../../wrangler.toml
+            --tag ${{ github.sha }}
+            --message "main ${{ github.sha }}"
+
+      # Bot Fight Mode challenges GitHub's runner IPs on abdhilabs.com before the
+      # Worker sees the request, so the production hostname cannot be verified
+      # strictly from CI. The uploaded version is the same build, served on its
+      # workers.dev Version URL, which the zone's bot protection does not cover:
+      # the full smoke test runs there, before the deploy.
+      - name: Find Version URL
+        id: version
+        env:
+          OUTPUT: ${{ steps.upload.outputs.command-output }}
+        run: |
+          set -euo pipefail
+          url="$(printf '%s\n' "$OUTPUT" | grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' | head -1 || true)"
+          if [[ -z "$url" ]]; then
+            echo "No Version URL in Wrangler output. Is preview_urls enabled and a workers.dev subdomain set up?"
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Production deploy"
+            echo ""
+            echo "Build smoke-tested on its Version URL before the deploy: $url"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test the uploaded version
+        run: scripts/smoke-test.sh "${{ steps.version.outputs.url }}"
+
+      # A failed smoke test above stops the job here, so a broken build is not
+      # deployed. `wrangler deploy` stays the promotion step: it also applies
+      # route and trigger changes from wrangler.toml, which `versions deploy`
+      # does not.
       - name: Deploy
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
@@ -275,5 +324,9 @@ jobs:
           workingDirectory: worker/site
           command: deploy --config ../../wrangler.toml --message "main ${{ github.sha }}"
 
+      # Reachability check of the public hostname. Every response is checked
+      # strictly unless Cloudflare's bot protection answers instead of the site
+      # (cf-mitigated: challenge); that is reported BLOCKED with a warning and
+      # never counted as verified. The build was verified above.
       - name: Smoke test production
-        run: scripts/smoke-test.sh https://abdhilabs.com
+        run: scripts/smoke-test.sh --tolerate-challenge https://abdhilabs.com
