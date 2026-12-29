@@ -72,7 +72,7 @@ CI=true yarn test --watchAll=false
 yarn build
 ```
 
-`yarn build` must finish including prerender (it logs each route). If you touched hosting files, also run the Worker checks above and `scripts/smoke-test.sh http://127.0.0.1:8787` against `yarn dev` in `worker/site`. For Reads content, also check the article at `/reads` and `/reads/<slug>` with `yarn start`.
+`yarn build` must finish including prerender (it logs each route). If you touched hosting files, also run the Worker checks above, `scripts/smoke-test.sh http://127.0.0.1:8787` against `yarn dev` in `worker/site`, and `node scripts/smoke-test.selftest.mjs` (needs `build/`), which checks the smoke test itself: a dead route, a missing asset, a wrong header and a real 403 must fail, and a Cloudflare bot challenge must be reported as unverified rather than passed. For Reads content, also check the article at `/reads` and `/reads/<slug>` with `yarn start`.
 
 For the content API Worker: `cd worker/content && yarn test` and `yarn run check`. `yarn check` is Yarn's built-in integrity check, so use `yarn run check` for the Worker dry run.
 
