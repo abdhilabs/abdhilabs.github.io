@@ -11,6 +11,7 @@
 // 403 (no such header) still fails, with or without --tolerate-challenge.
 import http from 'node:http'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -105,12 +106,12 @@ function serve(mode) {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)))
 }
 
-function run(base, args) {
+function run(base, args, summaryFile = '') {
   // Async spawn: the mock server runs in this process, so a blocking spawnSync
   // would stall the event loop and the requests would time out.
   return new Promise((resolve) => {
     const child = spawn(SCRIPT, [...args, base], {
-      env: { ...process.env, SMOKE_ATTEMPTS: '1', GITHUB_STEP_SUMMARY: '' },
+      env: { ...process.env, SMOKE_ATTEMPTS: '1', GITHUB_STEP_SUMMARY: summaryFile },
     })
     let out = ''
     child.stdout.on('data', (chunk) => (out += chunk))
@@ -133,8 +134,9 @@ const cases = [
     mode: 'challenge-all',
     args: ['--tolerate-challenge'],
     want: 0,
-    has: ['BLOCKED / ', 'could not be verified', 'SKIP static asset check'],
+    has: ['BLOCKED / ', 'could not be verified', 'SKIP static asset check', '::warning title=Smoke test not verified from this network::'],
     lacks: ['Smoke test passed', 'FAIL'],
+    summaryHas: ['NOT verified', 'bot protection'],
   },
   {
     name: 'one challenged route is reported without hiding the rest',
@@ -143,20 +145,28 @@ const cases = [
     want: 0,
     has: ['BLOCKED /blog', 'OK   /', 'OK   /reads/posts.json', '1 check(s)'],
     lacks: ['FAIL', 'Smoke test passed'],
+    summaryHas: ['NOT verified', '1 check(s)'],
   },
 ]
+
+const summaryDir = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-selftest-'))
 
 let failed = 0
 for (const c of cases) {
   const server = await serve(c.mode)
   const base = `http://127.0.0.1:${server.address().port}`
-  const r = await run(base, c.args)
+  const summaryFile = path.join(summaryDir, `${c.mode}.md`)
+  fs.rmSync(summaryFile, { force: true })
+  const r = await run(base, c.args, summaryFile)
   await new Promise((resolve) => server.close(resolve))
+  const summary = fs.existsSync(summaryFile) ? fs.readFileSync(summaryFile, 'utf8') : ''
 
   const problems = []
   if (r.status !== c.want) problems.push(`exit ${r.status}, want ${c.want}`)
   for (const needle of c.has ?? []) if (!r.out.includes(needle)) problems.push(`missing "${needle}"`)
   for (const needle of c.lacks ?? []) if (r.out.includes(needle)) problems.push(`unexpected "${needle}"`)
+  for (const needle of c.summaryHas ?? []) if (!summary.includes(needle)) problems.push(`step summary missing "${needle}"`)
+  if (!c.summaryHas && summary !== '') problems.push(`unexpected step summary "${summary.trim()}"`)
   if (c.mode === 'challenge-one' && (r.out.match(/^BLOCKED /gm) ?? []).length !== 1) {
     problems.push(`expected exactly 1 BLOCKED line, got ${(r.out.match(/^BLOCKED /gm) ?? []).length}`)
   }
