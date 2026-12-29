@@ -61,7 +61,7 @@ yarn dev                        # serves ../../build locally (run `yarn build` a
 yarn check                      # wrangler deploy --dry-run
 ```
 
-CI (`.github/workflows/build-and-deploy.yml`): every PR and push runs tests and the build. PRs upload a new Worker version without deploying it and smoke-test its Version URL (`scripts/smoke-test.sh`). Pushes to `main` deploy to production and smoke-test https://abdhilabs.com. Roll back with `wrangler rollback` or the Deployments tab in the Cloudflare dashboard.
+CI (`.github/workflows/build-and-deploy.yml`): every PR and push runs tests, the build and the smoke-test self-test. PRs upload a Worker version without deploying it and smoke-test its Version URL. Pushes to `main` upload the build as a version, smoke-test that Version URL strictly, deploy with `wrangler deploy`, then probe https://abdhilabs.com with `--tolerate-challenge`: the zone's Bot Fight Mode challenges GitHub's runner IPs (`cf-mitigated: challenge`) and cannot be skipped by a rule, so a blocked probe is reported as unverified, not counted as a pass. Verify the public hostname with `scripts/smoke-test.sh https://abdhilabs.com` from a network Cloudflare does not challenge. Roll back with `wrangler rollback` or the Deployments tab in the Cloudflare dashboard.
 
 ## Verify
 
