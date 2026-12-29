@@ -11,7 +11,7 @@
 Every push to `main` failed in the last step of the `Deploy to Cloudflare` job: `scripts/smoke-test.sh https://abdhilabs.com`. From run 52407052202 (commit `78f0afc`):
 
 - 11 checks failed with HTTP 403 (`/`, `/blog`, `/reads`, `/projects`, `/resume`, `/sitemap.xml`, `/reads/posts.json`, `/blog/`, both unknown-route checks, the static asset check).
-- `/robots.txt` returned 200 and the missing `/static` file returned 404 — the two requests Static Assets answered itself.
+- `/robots.txt` returned 200 and the missing `/static` file returned 404; every other check got 403, including `/sitemap.xml`, so the outcome was not simply "static assets pass".
 - Each failing check retried 10 times over ~30 s and got 403 every time.
 - From the homelab the same URLs return 200 with any user agent, and the PR preview job's smoke test against the uploaded version's `workers.dev` URL passes.
 
